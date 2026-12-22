@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+src/demo/data.json
+src/demo/logo.txt
+src/demo/stamp.txt

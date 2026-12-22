@@ -1,0 +1,196 @@
+/* نسخة حرفية من تنسيقات طباعة البرنامج القديم (ملف 26) */
+:root{--gold:#D4A017;--line:#E8D9B8;--text:#2A2A2A;--font-print:Cairo, CairoEmb, "Traditional Arabic", "Times New Roman", serif;--bg-3:#FAF6EC;--gold-text:#8e680b;--po-navy:#12305c;--po-navy-d:#0a1a35;--po-blue:#1f4e8c;--po-tint:#eef3fb;--po-tint2:#dfe8f6;--po-line:#c3d1e8;--line-2:#E8D9B8}
+html,body{margin:0;padding:0;background:#fff}
+body{font-size:14px;line-height:1.55;color:#2a2a2a;direction:rtl;font-weight:500}
+* { box-sizing: border-box; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th { font-weight: 700; text-align: right; border-bottom: 2px solid var(--gold); font-size: 10.5px; letter-spacing: 0px; line-height: 1.35; padding-top: 9px; padding-right: 10px; padding-bottom: 9px; padding-left: 10px; position: sticky; top: 0px; }
+tbody td { padding-top: 10px; padding-right: 14px; padding-bottom: 10px; padding-left: 14px; border-bottom: 1px solid var(--line); color: var(--text); }
+tbody tr:last-child td { border-bottom-width: initial; border-bottom-style: none; border-bottom-color: initial; }
+tfoot td { background: var(--bg-3); font-weight: 700; color: var(--gold-text); border-top: 1px solid var(--line-2); }
+#soPaper { width: 794px; max-width: none; min-height: 1123px; background-image: initial; background-position-x: initial; background-position-y: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: rgb(255, 255, 255); font-family: "Segoe UI", Calibri, Tahoma, Cairo, sans-serif; font-size: 16px; display: flex; flex-direction: column; position: relative; box-sizing: border-box; }
+#soPaper .doc-header-lg { text-align: center; margin-bottom: 0px; }
+#soPaper .company-logo-lg { width: auto; height: 44px; max-width: 88px; max-height: 44px; object-fit: contain; display: block; margin-top: 0px; margin-right: auto; margin-bottom: 4px; margin-left: auto; }
+#soPaper .company-name-lg { font-size: 1.1em; font-weight: 800; color: rgb(38, 35, 29); }
+#soPaper .headbar { height: 7px; border-top-left-radius: 4px; border-top-right-radius: 4px; border-bottom-right-radius: 4px; border-bottom-left-radius: 4px; background-image: linear-gradient(90deg, rgb(38, 35, 29) 0%, rgb(38, 35, 29) 60%, rgb(212, 160, 23) 60%, rgb(212, 160, 23) 100%); background-position-x: initial; background-position-y: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: initial; }
+#soPaper .order-greet .og-line1 { font-weight: 800; color: rgb(17, 17, 17); }
+#soPaper .order-greet .og-line2 { font-weight: 700; color: rgb(138, 100, 0); }
+#soPaper table.dtable { width: 100%; border-collapse: collapse; table-layout: fixed; }
+#soPaper table.dtable thead th { background-image: initial; background-position-x: initial; background-position-y: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: rgb(38, 35, 29); color: rgb(212, 160, 23); font-weight: 800; border-top-color: rgb(38, 35, 29); border-right-color: rgb(38, 35, 29); border-bottom-color: rgb(38, 35, 29); border-left-color: rgb(38, 35, 29); }
+#soPaper table.dtable tfoot td { font-weight: 800; }
+#soPaper .order-notes { line-height: 1.6; margin-top: 0px; margin-right: 0px; margin-bottom: 14px; margin-left: 0px; background-image: initial; background-position-x: initial; background-position-y: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: rgb(255, 248, 229); border-top-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgb(240, 216, 141); border-bottom-color: rgb(240, 216, 141); border-left-color: rgb(240, 216, 141); border-image-source: initial; border-image-slice: initial; border-image-width: initial; border-image-outset: initial; border-image-repeat: initial; border-right-width: 5px; border-right-style: solid; border-right-color: rgb(212, 160, 23); border-top-left-radius: 6px; border-top-right-radius: 6px; border-bottom-right-radius: 6px; border-bottom-left-radius: 6px; padding-top: 8px; padding-right: 10px; padding-bottom: 8px; padding-left: 10px; }
+#soPaper .closing { font-weight: 700; color: rgb(38, 35, 29); }
+#soPaper .sign-row { flex-grow: 0; flex-shrink: 0; flex-basis: auto; margin-top: auto; }
+#soPaper .sign-block { top: 0px; }
+#soPaper .sign-block.pos-right { right: 0px; }
+#soPaper .sign-block.pos-left { left: 0px; }
+#soPaper .sign-block .lbl { font-weight: 700; color: rgb(38, 35, 29); display: inline-block; }
+#soPaper .sign-block .val { font-weight: 700; padding-top: 8px; }
+#soPaper .order-phone-line { direction: ltr; }
+#soPaper .ord-footer { padding-top: 8px; padding-right: 0px; padding-bottom: 6px; padding-left: 0px; font-weight: 700; line-height: 1.7; color: rgb(38, 35, 29); }
+thead th { background-image: initial; background-position-x: initial; background-position-y: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: rgb(247, 249, 252); color: rgb(128, 96, 24); border-bottom-color: rgb(213, 161, 42); }
+tbody td { border-bottom-color: rgb(237, 240, 244); }
+tbody tr:hover { background-image: initial; background-position-x: initial; background-position-y: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: rgb(255, 250, 240); }
+#soPaper { text-align: center; -webkit-print-color-adjust: exact; }
+#soPaper .order-greet { text-align: center; font-size: 1em; }
+#soPaper .order-greet .og-line1, #soPaper .order-greet .og-line2, #soPaper .order-greet .og-line3 { text-align: center; }
+#soPaper table.dtable th, #soPaper table.dtable td { line-height: 1.35; text-align: center; vertical-align: middle; word-break: break-word; overflow-wrap: anywhere; }
+#soPaper table.dtable thead { display: table-header-group; }
+#soPaper table.dtable tr { break-inside: avoid; }
+#soPaper .order-notes { text-align: center; font-size: 0.98em; }
+#soPaper .closing { text-align: center; }
+#soPaper .sign-row, #soPaper .closing, #soPaper .ord-footer, #soPaper .order-info-grid, #soPaper .order-notes { break-inside: avoid; }
+#soPaper .order-phone-line { text-align: center; }
+#soPaper .ord-footer { text-align: center; font-size: 0.78em; }
+@media (max-width: 900px){#mobileTabs button span, .kpi .lbl, .kpi .sub, .dx-kpi-lbl, .dx-kpi-body em, .cr-stat-title, .cr-stat-meta, .sales-inst-kpi small, .sales-inst-kpi span, .sumbox span, .dx-card-h small, .dx-flow span, .dx-note, .hint, .filter-step, .chip, .count, small, th { font-size: 12px !important; }}
+@media (prefers-reduced-motion: reduce){*, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }}
+.card .head, thead th { background: var(--bg-3) !important; }
+thead th { color: var(--gold-text) !important; border-bottom-color: var(--gold) !important; }
+#soPaper .company-name-lg, #soPaper .tf-line-title, #soPaper .tf-line-title b, #soPaper .order-greet .og-line1, #soPaper .sign-block .lbl, #soPaper table.dtable thead th, #soPaper table.dtable tfoot td, #soPaper .order-info-grid b { font-weight: 800 !important; }
+#soPaper .order-greet .og-line3 { font-size: 0.96em; color: rgb(38, 35, 29); }
+#soPaper table.dtable { border-top-width: 1.5px; border-right-width: 1.5px; border-bottom-width: 1.5px; border-left-width: 1.5px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgb(38, 35, 29); border-right-color: rgb(38, 35, 29); border-bottom-color: rgb(38, 35, 29); border-left-color: rgb(38, 35, 29); border-image-source: initial; border-image-slice: initial; border-image-width: initial; border-image-outset: initial; border-image-repeat: initial; border-top-left-radius: 6px; border-top-right-radius: 6px; border-bottom-right-radius: 6px; border-bottom-left-radius: 6px; }
+#soPaper table.dtable th, #soPaper table.dtable td { border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgb(227, 211, 160); border-right-color: rgb(227, 211, 160); border-bottom-color: rgb(227, 211, 160); border-left-color: rgb(227, 211, 160); border-image-source: initial; border-image-slice: initial; border-image-width: initial; border-image-outset: initial; border-image-repeat: initial; font-size: 0.95em; color: rgb(26, 26, 26); }
+#soPaper table.dtable thead th { font-size: 0.9em; border-top-width: 1px; border-right-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-left-style: solid; border-top-color: rgb(227, 211, 160); border-right-color: rgb(227, 211, 160); border-left-color: rgb(227, 211, 160); border-image-source: initial; border-image-slice: initial; border-image-width: initial; border-image-outset: initial; border-image-repeat: initial; border-bottom-width: 3px; border-bottom-style: solid; border-bottom-color: rgb(212, 160, 23); }
+#soPaper table.dtable tbody tr:nth-child(2n) { background-image: initial; background-position-x: initial; background-position-y: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: rgb(253, 246, 227); }
+#soPaper table.dtable tbody td:first-child { color: rgb(138, 100, 0); }
+#soPaper table.dtable tfoot td { border-top-width: 3px; border-top-style: solid; border-top-color: rgb(227, 211, 160); border-right-color: rgb(227, 211, 160); border-bottom-color: rgb(227, 211, 160); border-left-color: rgb(227, 211, 160); font-size: 1.08em; background-image: initial !important; background-position-x: initial !important; background-position-y: initial !important; background-size: initial !important; background-repeat: initial !important; background-attachment: initial !important; background-origin: initial !important; background-clip: initial !important; background-color: rgb(253, 238, 184) !important; color: rgb(26, 26, 26) !important; }
+#soPaper table.dtable tfoot td#pvSoTotalQty { font-size: 1.2em; color: rgb(138, 100, 0) !important; }
+#soPaper .closing { font-size: 1.05em; }
+#soPaper .sign-block .lbl { font-size: 0.88em; padding-top: 3px; padding-right: 22px; padding-bottom: 3px; padding-left: 22px; border-bottom-width: 2px; border-bottom-style: solid; border-bottom-color: rgb(212, 160, 23); }
+#soPaper .sign-block .val { color: rgb(38, 35, 29); border-top-width: 0px; border-top-style: initial; border-top-color: initial; font-family: Cairo, CairoEmb, "Segoe UI", Tahoma, sans-serif !important; }
+#soPaper .order-phone-line { color: rgb(138, 100, 0); }
+#soPaper .ord-footer { border-top-width: 3px; border-top-style: solid; border-top-color: rgb(212, 160, 23); }
+#soPaper .tf-line-title b, #soPaper .order-info-grid > div b, #soPaper .order-greet .og-line2, #soPaper table.dtable tbody td:first-child, #soPaper table.dtable thead th, #soPaper table.dtable tfoot td#pvSoTotalQty, #soPaper .order-phone-line, #soPaper .order-notes b { color: rgb(23, 55, 106) !important; }
+#soPaper { padding-top: 10px; padding-right: 30px; padding-bottom: 14px; padding-left: 30px; }
+#soPaper .headbar { margin-top: 6px; margin-right: 0px; margin-bottom: 10px; margin-left: 0px; }
+#soPaper .order-greet { margin-top: 4px; margin-right: 0px; margin-bottom: 10px; margin-left: 0px; }
+#soPaper .order-greet .og-line1 { margin-bottom: 3px; }
+#soPaper .order-greet .og-line2 { margin-bottom: 4px; }
+#soPaper .order-greet .og-line3 { line-height: 1.6; }
+#soPaper table.dtable { margin-bottom: 10px; }
+#soPaper table.dtable th, #soPaper table.dtable td { padding-top: 7px; padding-right: 6px; padding-bottom: 7px; padding-left: 6px; }
+#soPaper table.dtable thead th { padding-top: 9px; padding-right: 6px; padding-bottom: 9px; padding-left: 6px; }
+#soPaper table.dtable tfoot td { padding-top: 9px; padding-right: 6px; padding-bottom: 9px; padding-left: 6px; }
+#soPaper .closing { margin-top: 8px; margin-right: 0px; margin-bottom: 6px; margin-left: 0px; }
+#soPaper .sign-block img.stamp { margin-top: 2px; }
+#soPaper .sign-block .lbl { margin-bottom: 6px; }
+#soPaper .sign-block .val { margin-top: 8px; }
+#soPaper .ord-footer { padding-top: 6px; }
+#soPaper .order-greet .og-row { display: flex; flex-wrap: wrap; align-items: baseline; row-gap: 4px; column-gap: 28px; margin-bottom: 4px; }
+#soPaper .order-greet .og-row .og-line1 { margin-bottom: 0px; }
+#soPaper table.dtable col.c-onum { width: 6%; }
+#soPaper table.dtable col.c-ogrp { width: 15%; }
+#soPaper table.dtable col.c-odia { width: 18%; }
+#soPaper table.dtable col.c-ounit { width: 10%; }
+#soPaper table.dtable col.c-oqty { width: 13%; }
+#soPaper table.dtable col.c-ospec { width: 19%; }
+#soPaper table.dtable col.c-otype { width: 19%; }
+#soPaper .order-greet .og-line3 { direction: rtl; text-align-last: right; text-align: right !important; }
+#soPaper, #soPaper * { font-weight: 600 !important; }
+#soPaper, #soPaper * { font-family: Cairo, CairoEmb, "Segoe UI", Tahoma, sans-serif; }
+#soPaper { color: rgb(17, 17, 17); -webkit-font-smoothing: antialiased; text-rendering: optimizelegibility; }
+#soPaper table.dtable tbody td { font-size: 1em; color: rgb(17, 17, 17); }
+#soPaper .company-name-lg, #soPaper .po-title, #soPaper b, #soPaper .po-info-title, #soPaper .order-greet .og-line1, #soPaper .sign-block .lbl, #soPaper .sign-block .val, #soPaper table.dtable thead th, #soPaper table.dtable tfoot td { font-weight: 800 !important; }
+#soPaper .po-title { font-size: 1.6em; text-align: center; color: rgb(38, 35, 29); margin-top: 2px; margin-right: 0px; margin-bottom: 8px; margin-left: 0px; }
+#soPaper .po-ref { display: flex; width: max-content; max-width: 100%; margin-top: 0px; margin-right: auto; margin-bottom: 12px; margin-left: auto; background-image: initial; background-position-x: initial; background-position-y: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: rgb(253, 246, 227); border-top-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgb(227, 211, 160); border-bottom-color: rgb(227, 211, 160); border-left-color: rgb(227, 211, 160); border-image-source: initial; border-image-slice: initial; border-image-width: initial; border-image-outset: initial; border-image-repeat: initial; border-right-width: 5px; border-right-style: solid; border-right-color: rgb(212, 160, 23); border-top-left-radius: 8px; border-top-right-radius: 8px; border-bottom-right-radius: 8px; border-bottom-left-radius: 8px; overflow-x: hidden; overflow-y: hidden; }
+#soPaper .po-ref-cell { display: flex; flex-direction: column; align-items: center; row-gap: 2px; column-gap: 2px; padding-top: 6px; padding-right: 28px; padding-bottom: 6px; padding-left: 28px; }
+#soPaper .po-ref-cell + .po-ref-cell { border-right-width: 1px; border-right-style: solid; border-right-color: rgb(227, 211, 160); }
+#soPaper .po-ref-cell b { font-size: 0.78em; color: rgb(23, 55, 106); }
+#soPaper .po-ref-cell bdi { font-size: 1.1em; color: rgb(26, 26, 26); }
+#soPaper .po-info { grid-template-columns: 1.2fr 1fr; }
+#soPaper .po-info-group { border-right-width: 5px; border-right-style: solid; border-right-color: rgb(212, 160, 23); border-top-left-radius: 8px; border-top-right-radius: 8px; border-bottom-right-radius: 8px; border-bottom-left-radius: 8px; }
+#soPaper .po-info-title { font-size: 0.9em; color: rgb(23, 55, 106); border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: rgb(227, 211, 160); padding-bottom: 4px; margin-bottom: 5px; }
+#soPaper .po-row b { color: rgb(23, 55, 106); }
+#soPaper .po-row span, #soPaper .po-row bdi { color: rgb(26, 26, 26); }
+#soPaper .order-greet, #soPaper .order-greet .og-line1, #soPaper .order-greet .og-line2, #soPaper .order-greet .og-line3 { text-align: right !important; }
+#soPaper .order-greet .og-row { justify-content: flex-start; }
+#soPaper .order-greet .og-line1 span { font-weight: 800 !important; }
+#soPaper table.dtable thead th:nth-child(2), #soPaper table.dtable thead th:nth-child(3), #soPaper table.dtable thead th:nth-child(5), #soPaper table.dtable thead th:nth-child(6), #soPaper table.dtable thead th:nth-child(7), #soPaper table.dtable tbody tr:not(.so-item-note-row) td:nth-child(2), #soPaper table.dtable tbody tr:not(.so-item-note-row) td:nth-child(3), #soPaper table.dtable tbody tr:not(.so-item-note-row) td:nth-child(5), #soPaper table.dtable tbody tr:not(.so-item-note-row) td:nth-child(6), #soPaper table.dtable tbody tr:not(.so-item-note-row) td:nth-child(7) { text-align: right; padding-right: 10px; padding-left: 8px; }
+#soPaper table.dtable tbody tr:not(.so-item-note-row) td:nth-child(5) { font-variant-numeric: tabular-nums; font-weight: 800 !important; }
+#soPaper table.dtable tfoot td#pvSoTotalQty { text-align: right; padding-right: 10px; font-variant-numeric: tabular-nums; }
+#soPaper table.dtable th, #soPaper table.dtable td { white-space-collapse: collapse !important; text-wrap-mode: wrap !important; }
+#soPaper .sign-row { position: static; height: auto; min-height: 0px; margin-bottom: 10px; }
+#soPaper .sign-block { position: static; text-align: center; }
+#soPaper .sign-block .val { display: flex; align-items: flex-end; justify-content: center; box-sizing: border-box; min-width: 0px; border-top-width: 0px; border-right-width: 0px; border-left-width: 0px; border-top-style: initial; border-right-style: initial; border-left-style: initial; border-top-color: initial; border-right-color: initial; border-left-color: initial; border-image-source: initial; border-image-slice: initial; border-image-width: initial; border-image-outset: initial; border-image-repeat: initial; border-bottom-width: 1.5px; border-bottom-style: solid; border-bottom-color: rgb(143, 125, 68); transform: none; }
+#soPaper .sign-appr .sign-cap { font-size: 0.8em; color: rgb(68, 68, 68); }
+#soPaper .sign-block img.stamp { display: block; width: auto; max-width: 100%; object-fit: contain; margin-top: 8px; margin-right: auto; margin-bottom: 6px; margin-left: auto; }
+#soPaper .po-docref { margin-top: 4px; font-size: 0.78em; color: rgb(85, 85, 85); text-align: center; }
+#soPaper .so-appr-stamp { font-weight: 800 !important; }
+#soPaper { --po-navy: #12305c; --po-navy-d: #0a1a35; --po-blue: #1f4e8c; --po-tint: #eef3fb; --po-tint2: #dfe8f6; --po-line: #c3d1e8; }
+#soPaper .headbar { background: linear-gradient(90deg,var(--po-navy-d) 0%,var(--po-navy-d) 60%,var(--po-blue) 60%,var(--po-blue) 100%) !important; }
+#soPaper .po-ref, #soPaper .po-info-group { background: var(--po-tint) !important; border: 1px solid var(--po-line) !important; border-right: 5px solid var(--po-navy) !important; }
+#soPaper .po-ref-cell + .po-ref-cell { border-right: 1px solid var(--po-line) !important; }
+#soPaper .po-info-title { border-bottom: 1px solid var(--po-line) !important; color: var(--po-navy) !important; }
+#soPaper .po-ref-cell b, #soPaper .po-row b, #soPaper .order-notes b, #soPaper .so-item-note-row b { color: var(--po-navy) !important; }
+#soPaper table.dtable { border: 1.5px solid var(--po-navy-d) !important; }
+#soPaper table.dtable th, #soPaper table.dtable td { border-color: var(--po-line) !important; }
+#soPaper table.dtable thead th { background: var(--po-tint2) !important; border-bottom: 3px solid var(--po-navy) !important; color: var(--po-navy) !important; }
+#soPaper table.dtable tbody tr:nth-child(2n) { background: var(--po-tint) !important; }
+#soPaper table.dtable tbody tr:nth-child(2n) td { background: var(--po-tint) !important; }
+#soPaper table.dtable tbody td:first-child { color: var(--po-navy) !important; }
+#soPaper table.dtable tfoot td { background: var(--po-tint2) !important; border-top: 3px solid var(--po-navy-d) !important; border-color: var(--po-line) !important; color: var(--po-navy-d) !important; }
+#soPaper table.dtable tfoot td#pvSoTotalQty { color: var(--po-navy) !important; }
+#soPaper .sign-block .lbl { border-bottom: 2px solid var(--po-navy) !important; color: var(--po-navy-d) !important; }
+#soPaper .sign-block .val { border-bottom: 1.5px solid var(--po-navy) !important; }
+#soPaper .ord-footer { border-top: 3px solid var(--po-navy) !important; }
+#soPaper .order-greet .og-line2, #soPaper .order-phone-line { color: var(--po-navy) !important; }
+#soPaper .po-info { display: flex; flex-wrap: nowrap; row-gap: 1px; column-gap: 1px; margin-top: 2px; margin-right: 0px; margin-bottom: 12px; margin-left: 0px; border: 1.5px solid var(--po-navy-d); border-top-left-radius: 6px; border-top-right-radius: 6px; border-bottom-right-radius: 6px; border-bottom-left-radius: 6px; overflow-x: hidden; overflow-y: hidden; background: var(--po-line); text-align: center; }
+#soPaper .po-info-group { display: contents; background-image: none !important; background-position-x: initial !important; background-position-y: initial !important; background-size: initial !important; background-repeat: initial !important; background-attachment: initial !important; background-origin: initial !important; background-clip: initial !important; background-color: initial !important; border-top-width: 0px !important; border-right-width: 0px !important; border-bottom-width: 0px !important; border-left-width: 0px !important; border-top-style: initial !important; border-right-style: initial !important; border-bottom-style: initial !important; border-left-style: initial !important; border-top-color: initial !important; border-right-color: initial !important; border-bottom-color: initial !important; border-left-color: initial !important; border-image-source: initial !important; border-image-slice: initial !important; border-image-width: initial !important; border-image-outset: initial !important; border-image-repeat: initial !important; padding-top: 0px !important; padding-right: 0px !important; padding-bottom: 0px !important; padding-left: 0px !important; }
+#soPaper .po-info-title { display: none !important; }
+#soPaper .po-row { flex-grow: 1; flex-shrink: 1; flex-basis: 0px; min-width: 0px; display: flex; flex-direction: column; align-items: stretch; row-gap: 0px; column-gap: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; background-image: initial; background-position-x: initial; background-position-y: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: rgb(255, 255, 255); text-align: center; font-size: 0.92em; line-height: 1.4; }
+#soPaper .po-row b { flex-grow: 0; flex-shrink: 0; flex-basis: auto; background: var(--po-tint2); padding-top: 4px; padding-right: 6px; padding-bottom: 4px; padding-left: 6px; font-size: 0.8em; text-align: center; }
+#soPaper .po-row span, #soPaper .po-row bdi { display: block; padding-top: 6px; padding-right: 8px; padding-bottom: 6px; padding-left: 8px; text-align: center; overflow-wrap: anywhere; }
+#soPaper table.dtable th, #soPaper table.dtable td, #soPaper table.dtable tfoot td#pvSoTotalQty { vertical-align: middle; text-align: center !important; padding-right: 6px !important; padding-left: 6px !important; }
+#soPaper .sign-row { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: flex-start; row-gap: 12px; column-gap: 12px; }
+#soPaper .sign-block { flex-grow: 1; flex-shrink: 1; flex-basis: 0px; width: auto; min-width: 0px; }
+#soPaper .sign-block .val { height: 70px; margin-top: 6px; margin-right: 10px; margin-bottom: 4px; margin-left: 10px; }
+#soPaper .sign-block .val { font-size: 0.82em; padding-top: 0px; padding-right: 6px; padding-bottom: 5px; padding-left: 6px; white-space-collapse: collapse; text-wrap-mode: nowrap; }
+#soPaper .order-phone-line { margin-top: 2px; font-size: 0.72em; white-space-collapse: collapse; text-wrap-mode: nowrap; }
+#soPaper .sign-block img.stamp { height: 70px; }
+#soPaper .po-docref { display: none !important; }
+#soPaper .sign-appr .sign-cap { display: none !important; }
+#soPaper .sign-block.pos-right .val { display: block; height: auto; min-height: 0px; margin-top: 2px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; font-size: 0.78em; line-height: 1.3; white-space-collapse: collapse; text-wrap-mode: nowrap; border-top-width: 0px !important; border-right-width: 0px !important; border-bottom-width: 0px !important; border-left-width: 0px !important; border-top-style: initial !important; border-right-style: initial !important; border-bottom-style: initial !important; border-left-style: initial !important; border-top-color: initial !important; border-right-color: initial !important; border-bottom-color: initial !important; border-left-color: initial !important; border-image-source: initial !important; border-image-slice: initial !important; border-image-width: initial !important; border-image-outset: initial !important; border-image-repeat: initial !important; }
+#soPaper .sign-block.pos-right .order-phone-line { margin-top: 1px; font-size: 0.68em; line-height: 1.3; white-space-collapse: collapse; text-wrap-mode: nowrap; }
+#soPaper .sign-block.pos-right .lbl { margin-bottom: 4px; }
+body, body * { text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce){*, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }}
+body table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); line-height: var(--lh-base); }
+body table th, body table td { padding: var(--sp-2) var(--sp-3); text-align: start; vertical-align: middle; border-bottom: 1px solid var(--line); }
+body table thead th { position: sticky; top: 0px; z-index: 1; background: var(--bg-3); color: var(--gold-text); font-size: var(--fs-xs); font-weight: 800; white-space-collapse: collapse; text-wrap-mode: nowrap; }
+body table tbody tr:hover { background: var(--bg-3); }
+body table td { min-width: 0px; overflow-wrap: anywhere; }
+body table, body table th, body table td { font-size: max(var(--fs-xs),11px); }
+@media (max-width: 768px){body table thead th { position: static; }}
+@media print{th, thead th { position: static !important; top: auto !important; }}
+@media print{table { width: 100%; border-collapse: collapse; font-size: 10.5px; break-inside: auto; }}
+@media print{thead { display: table-header-group !important; }}
+@media print{tfoot { display: table-footer-group !important; }}
+@media print{tr { break-inside: avoid; }}
+@media print{th, td { padding-top: 7px; padding-right: 6px; padding-bottom: 7px; padding-left: 6px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgb(203, 213, 225); border-right-color: rgb(203, 213, 225); border-bottom-color: rgb(203, 213, 225); border-left-color: rgb(203, 213, 225); border-image-source: initial; border-image-slice: initial; border-image-width: initial; border-image-outset: initial; border-image-repeat: initial; vertical-align: middle; }}
+@media print{th { background-image: initial; background-position-x: initial; background-position-y: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: rgb(31, 56, 100); color: rgb(255, 255, 255); font-weight: 800; text-align: center; -webkit-print-color-adjust: exact; }}
+@media print{tbody tr:nth-child(2n) { background-image: initial; background-position-x: initial; background-position-y: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: rgb(248, 250, 252); }}
+@media print{tfoot td { font-weight: 800; background-image: initial; background-position-x: initial; background-position-y: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: rgb(238, 242, 248); border-top-width: 2px; border-top-style: solid; border-top-color: rgb(201, 151, 36); }}
+@media print{td, th { overflow-wrap: anywhere; }}
+@media print{table, th, td { font-size: inherit; }}
+@media print{img { max-width: 100% !important; }}
+@media print{*, ::before, ::after { animation-duration: auto !important; animation-timing-function: ease !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; animation-direction: normal !important; animation-fill-mode: none !important; animation-play-state: running !important; animation-name: none !important; animation-timeline: auto !important; animation-range-start: normal !important; animation-range-end: normal !important; transition-behavior: normal !important; transition-duration: 0s !important; transition-timing-function: ease !important; transition-delay: 0s !important; transition-property: none !important; }}
+#soPaper .sign-block.sign-appr .val#pvSoApprName { min-height: 1.4em; text-align: center; font-weight: 800; color: rgb(17, 17, 17); white-space-collapse: collapse; text-wrap-mode: nowrap; display: block !important; height: auto !important; margin-top: 6px !important; margin-right: 10px !important; margin-bottom: 4px !important; margin-left: 10px !important; padding-top: 0px !important; padding-right: 6px !important; padding-bottom: 5px !important; padding-left: 6px !important; border-top-width: 0px !important; border-right-width: 0px !important; border-bottom-width: 0px !important; border-left-width: 0px !important; border-top-style: initial !important; border-right-style: initial !important; border-bottom-style: initial !important; border-left-style: initial !important; border-top-color: initial !important; border-right-color: initial !important; border-bottom-color: initial !important; border-left-color: initial !important; border-image-source: initial !important; border-image-slice: initial !important; border-image-width: initial !important; border-image-outset: initial !important; border-image-repeat: initial !important; font-size: 0.82em !important; }
+#soPaper, #soPaper *, #invPaper, #invPaper *, #qtPaper, #qtPaper * { font-family: Cairo, CairoEmb, "Segoe UI", Tahoma, sans-serif; }
+#soPaper .num, #invPaper .num, #qtPaper .num, #soPaper td, #invPaper td, #qtPaper td { font-variant-numeric: tabular-nums; }
+html, body, body *, input, select, textarea, button, option, th, td, h1, h2, h3, h4, h5, h6, .btn, .inp, .chip, .kpi, .card, .modal, .toast, .sales-inst-table, .os-tbl, .hr-adv-tbl, .ps-inst-table, .items, .tbl, .tbl-wrap, .sumline, .num, .lbl, .val, .brand, .topbar, .pg, .sum, .gt, .cbar { font-family: "Readex Pro", Cairo, CairoEmb, Tahoma, Arial, sans-serif !important; font-feature-settings: "kern", "liga" !important; -webkit-font-smoothing: antialiased !important; }
+b, strong, .bold, th { font-weight: 700 !important; }
+@media (max-width: 760px){html body.page-quoteList #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-quote #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-salesInvoice #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-salesInvoices #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-salesApproval #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-salesInstallments #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-salesReps #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-shipments #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-shipmentTracking #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-policyList #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-policy #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-customer #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-customers #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-repComm #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-settlement #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-supplierSettlement #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-receipt #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th, html body.page-receipts #content:not(#_#_#_#_#_#_) table.sol-tbl thead th, table thead th { font-size: 11.5px !important; font-weight: 700 !important; }}
+@media (max-width: 760px){html body.page-quoteList #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-quote #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-salesInvoice #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-salesInvoices #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-salesApproval #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-salesInstallments #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-salesReps #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-shipments #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-shipmentTracking #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-policyList #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-policy #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-customer #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-customers #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-repComm #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-settlement #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-supplierSettlement #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-receipt #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td, html body.page-receipts #content:not(#_#_#_#_#_#_) table.sol-tbl tbody td, table tbody td { font-size: 13px !important; }}
+html body table:has(> #txBody) > thead > tr > th:last-child { position: sticky !important; left: 0px !important; z-index: 4 !important; width: 318px !important; min-width: 318px !important; }
+html body table:has(> #txBody) > thead > tr > th:nth-last-child(2) { min-width: 86px !important; text-align: center !important; }
+html body table:has(> #txBody#txBody) { border-collapse: separate !important; -webkit-border-horizontal-spacing: 0px !important; -webkit-border-vertical-spacing: 0px !important; font-size: 12.5px !important; }
+html body table:has(> #txBody#txBody) > thead > tr > th { background-image: linear-gradient(rgb(15, 34, 68), rgb(10, 26, 53)) !important; background-position-x: initial !important; background-position-y: initial !important; background-size: initial !important; background-repeat: initial !important; background-attachment: initial !important; background-origin: initial !important; background-clip: initial !important; background-color: initial !important; color: rgb(240, 193, 75) !important; font-size: 12px !important; font-weight: 800 !important; height: 40px !important; padding-top: 0px !important; padding-right: 10px !important; padding-bottom: 0px !important; padding-left: 10px !important; border-top-width: 0px !important; border-right-width: 0px !important; border-left-width: 0px !important; border-top-style: initial !important; border-right-style: initial !important; border-left-style: initial !important; border-top-color: initial !important; border-right-color: initial !important; border-left-color: initial !important; border-image-source: initial !important; border-image-slice: initial !important; border-image-width: initial !important; border-image-outset: initial !important; border-image-repeat: initial !important; border-bottom-width: 3px !important; border-bottom-style: solid !important; border-bottom-color: rgb(212, 160, 23) !important; white-space-collapse: collapse !important; text-wrap-mode: nowrap !important; position: sticky !important; top: 0px !important; z-index: 3 !important; }
+html body table:has(> #txBody#txBody) > thead > tr > th:last-child { z-index: 5 !important; }
+html body table:has(> #txBody#txBody) > tbody > tr > td { height: 40px !important; padding-top: 4px !important; padding-right: 10px !important; padding-bottom: 4px !important; padding-left: 10px !important; border-top-width: 0px !important; border-right-width: 0px !important; border-left-width: 0px !important; border-top-style: initial !important; border-right-style: initial !important; border-left-style: initial !important; border-top-color: initial !important; border-right-color: initial !important; border-left-color: initial !important; border-image-source: initial !important; border-image-slice: initial !important; border-image-width: initial !important; border-image-outset: initial !important; border-image-repeat: initial !important; border-bottom-width: 1px !important; border-bottom-style: solid !important; border-bottom-color: rgb(237, 240, 245) !important; vertical-align: middle !important; }
+html body table:has(> #txBody#txBody) > tbody > tr:nth-child(2n) > td { background-color: rgb(250, 251, 253); }
+html body table:has(> #txBody#txBody) > tbody > tr:hover > td { background-color: rgb(255, 248, 230) !important; }
+html body table:has(> #txBody#txBody) > tbody > tr:hover > td:last-child { --igra-bg: #fff8e6; }
+html body table:has(> #txBody):not(#z3) > thead > tr > th:last-child { width: 1% !important; min-width: 318px !important; }
+#invPaper{position:relative!important;left:0!important;top:0!important;z-index:0!important}
+@page{size:A4;margin:0}
+@media print{html,body{background:#fff}}
