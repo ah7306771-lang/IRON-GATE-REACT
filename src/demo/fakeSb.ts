@@ -1,8 +1,10 @@
 // قاعدة بيانات وهمية في الذاكرة — لتجربة الشاشات وأخذ الصور بس (VITE_DEMO=1).
 // مش بتدخل في النسخة اللي بتتسلّم، وكل "كتابة" بتتسجل في window.__writes من غير ما تروح لأي سيرفر.
-import fx from './data.json'
-import logo from './logo.txt?raw'
-import stamp from './stamp.txt?raw'
+// البيانات دي ملفات محلية مش في git؛ لو مش موجودة (نسخة جديدة من المستودع) الوضع التجريبي بيشتغل فاضي والبناء ما يقعش
+const fxMod = import.meta.glob('./data.json', { eager: true, import: 'default' }) as Record<string, any>
+const txt = import.meta.glob(['./logo.txt', './stamp.txt'], { eager: true, query: '?raw', import: 'default' }) as Record<string, string>
+const fx: any = fxMod['./data.json'] || { company: { name: 'شركة تجريبية' }, settings: {}, customers: [], suppliers: [], diameters: [], itemGroups: [], types: [], warehouses: [], salesDepts: [], salesReps: [] }
+const logo = txt['./logo.txt'] || '', stamp = txt['./stamp.txt'] || ''
 
 type Row = Record<string, any>
 const F: any = fx
