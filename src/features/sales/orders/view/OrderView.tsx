@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { S, SaleOrder } from '../../../../lib/legacy/store'
 import { can, custDocOk, soPricingAllowed, srFind, sdName } from '../../../../lib/legacy/perm'
@@ -36,6 +36,8 @@ export default function OrderView() {
   const o = useOrder(id, q.data?.at)
   const [pv, setPv] = useState<{ html: string; title: string } | null>(null)
   const [msg, setMsg] = useState('')
+  // لو اتغيّر الأمر (رجوع/تقديم في المتصفح) نقفل المعاينة والرسالة القديمة
+  useEffect(() => { setPv(null); setMsg('') }, [id])
   const pr = useMemo(() => (o ? priceTotals(o) : null), [o])
 
   if (q.isPending) return <ViewSkeleton />
@@ -157,7 +159,7 @@ export default function OrderView() {
 
       <Card title="الإجماليات">
         <div className="grid grid-cols-2 gap-2 text-sm">
-          <div className="rounded-card bg-page p-2"><div className="text-[11px] text-ink-mute">إجمالي الكمية</div><div className="num font-bold">{qt.text}</div></div>
+          <div className="rounded-card bg-page p-2"><div className="text-[11px] text-ink-mute">إجمالي الكمية</div><div className="num font-bold">{qt.text === '0' ? '0' : qt.text.split('، ').map(x => x.replace(/\s+\S+$/, '')).join('، ')}{qt.multi && <span className="mr-1 text-[11px] font-normal text-ink-mute">حسب الوحدة</span>}</div></div>
           {priced && <>
             {invDisc > 0 && <div className="rounded-card bg-page p-2"><div className="text-[11px] text-ink-mute">خصم الفاتورة</div><div className="num font-bold">{fmt(invDisc)}{soDiscType(o.invDiscType) === 'pct' ? ' %' : ''}</div></div>}
             <div className="rounded-card bg-page p-2"><div className="text-[11px] text-ink-mute">الخصم</div><div className="num font-bold">{fmt(pr!.T.dis)}</div></div>

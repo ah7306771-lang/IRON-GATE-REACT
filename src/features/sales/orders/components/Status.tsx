@@ -14,15 +14,15 @@ export function ApprBadges({ o, labels }: { o: SaleOrder; labels?: boolean }) {
 
 // gzPipeMini — نفس الخطوات الست ونفس الترتيب
 const IC: Record<string, string> = { q: '📋', o: '🧾', a: '☑️', s: '📦', i: '🧮', c: '💵' }
-export function PipeMini({ steps }: { steps: PipeStep[] }) {
+export function PipeMini({ steps, sm }: { steps: PipeStep[]; sm?: boolean }) {
   const cur = pipeCur(steps)
   return (
-    <span className="inline-flex gap-0.5" aria-label="دورة الصفقة">
+    <span className={cx('inline-flex', sm ? 'gap-px' : 'gap-0.5')} aria-label="دورة الصفقة">
       {steps.map((s, i) => {
         const st = s.blocked ? 'blocked' : s.done ? 'done' : i === cur ? 'current' : ''
         return (
           <span key={s.k} title={s.t + (s.done ? ' ✓' : ' — لم تُنفَّذ بعد')}
-            className={cx('grid h-6 w-6 place-items-center rounded-full border text-[11px]',
+            className={cx('grid place-items-center rounded-full border', sm ? 'h-5 w-5 text-[10px]' : 'h-6 w-6 text-[11px]',
               st === 'done' && 'border-ok bg-ok-bg', st === 'current' && 'border-gold-border bg-gold-soft', st === 'blocked' && 'border-bad bg-bad-bg', !st && 'border-line bg-white opacity-50')}>{IC[s.k]}</span>
         )
       })}

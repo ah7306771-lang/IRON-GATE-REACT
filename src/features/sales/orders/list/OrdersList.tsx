@@ -100,9 +100,9 @@ function DesktopTable({ rows, M, f, set, onOpen }: { rows: RowVM[]; M: ListMaps;
     const c: ColumnDef<RowVM>[] = [
       { id: 'no', header: 'رقم الأمر', cell: ({ row }) => <strong className="text-gold-text">#{row.original.o.orderNo}</strong> },
       { id: 'date', header: 'التاريخ', cell: ({ row }) => <span className="num whitespace-nowrap">{solDmy(row.original.o.date)}</span> },
-      { id: 'cust', header: 'العميل', cell: ({ row }) => partyWithCode(row.original.o.customer || '') },
-      { id: 'sup', header: 'المورد', cell: ({ row }) => dash(row.original.o.supplier) },
-      { id: 'rep', header: 'المندوب', cell: ({ row }) => dash(row.original.o.rep || '') },
+      { id: 'cust', header: 'العميل', cell: ({ row }) => <span className="inline-block min-w-[6.5rem] whitespace-normal">{partyWithCode(row.original.o.customer || '')}</span> },
+      { id: 'sup', header: 'المورد', cell: ({ row }) => <span className="inline-block min-w-[4.5rem] whitespace-normal">{dash(row.original.o.supplier)}</span> },
+      { id: 'rep', header: 'المندوب', cell: ({ row }) => <span className="inline-block min-w-[4.5rem] whitespace-normal">{dash(row.original.o.rep || '')}</span> },
       { id: 'items', header: 'الأصناف', cell: ({ row }) => <span className="num">{row.original.items}</span> },
       { id: 'qty', header: 'الكمية', cell: ({ row }) => <span className="num">{fmt(row.original.qty)}</span> },
       { id: 'aw', header: 'الوزن الفعلي', cell: ({ row }) => { const a = row.original.aw; return <span className="num">{a.posted ? fmt(a.posted, 3) : '—'}{a.open ? <><br /><small className="text-warn">+{fmt(a.open, 3)} مفتوحة</small></> : null}</span> } },
@@ -116,7 +116,7 @@ function DesktopTable({ rows, M, f, set, onOpen }: { rows: RowVM[]; M: ListMaps;
       { id: 'apprS', header: 'اعتماد المبيعات', enableSorting: false, cell: ({ row }) => <ApprOne o={row.original.o} which="sales" /> },
       { id: 'apprA', header: 'اعتماد الحسابات', enableSorting: false, cell: ({ row }) => <ApprOne o={row.original.o} which="acct" /> },
       { id: 'st', header: 'الحالة', cell: ({ row }) => <StatusBadge o={row.original.o} /> },
-      { id: 'pipe', header: 'الدورة', enableSorting: false, cell: ({ row }) => <PipeMini steps={pipeSteps(row.original.o, M, true)} /> },
+      { id: 'pipe', header: 'الدورة', enableSorting: false, cell: ({ row }) => <PipeMini sm steps={pipeSteps(row.original.o, M, true)} /> },
     )
     return c
   }, [cv, M])
@@ -135,7 +135,7 @@ function DesktopTable({ rows, M, f, set, onOpen }: { rows: RowVM[]; M: ListMaps;
             <tr key={hg.id}>{hg.headers.map(h => {
               const sortable = h.column.columnDef.enableSorting !== false, on = f.sk === h.column.id
               return (
-                <th key={h.id} className="whitespace-nowrap border-b border-line bg-navy-50 px-2 py-2 text-center text-xs font-bold text-navy">
+                <th key={h.id} className="whitespace-nowrap border-b border-line bg-navy-50 px-1 py-2 text-center text-xs font-bold text-navy">
                   {sortable ? <button type="button" className="inline-flex items-center gap-1" onClick={() => set(nextSort(f, h.column.id))}>{flexRender(h.column.columnDef.header, h.getContext())}<span className="text-[10px]">{on ? (f.sd === 'asc' ? '▲' : '▼') : '↕'}</span></button> : flexRender(h.column.columnDef.header, h.getContext())}
                 </th>
               )
@@ -146,7 +146,7 @@ function DesktopTable({ rows, M, f, set, onOpen }: { rows: RowVM[]; M: ListMaps;
           {padTop > 0 && <tr style={{ height: padTop }} aria-hidden />}
           {items.map(vi => { const r = trs[vi.index]; return (
             <tr key={r.id} data-index={vi.index} ref={v.measureElement} className="cursor-pointer hover:bg-gold-soft/50" onClick={() => onOpen(r.original.o)}>
-              {r.getVisibleCells().map(c => <td key={c.id} className="border-b border-line px-2 py-2 text-center align-middle font-semibold">{flexRender(c.column.columnDef.cell, c.getContext())}</td>)}
+              {r.getVisibleCells().map(c => <td key={c.id} className="whitespace-nowrap border-b border-line px-1 py-1.5 text-center align-middle text-[13px] font-semibold">{flexRender(c.column.columnDef.cell, c.getContext())}</td>)}
             </tr>) })}
           {padBot > 0 && <tr style={{ height: padBot }} aria-hidden />}
         </tbody>

@@ -16,7 +16,7 @@ export function Layout() {
         <span className="hidden max-w-[10rem] truncate text-xs sm:inline">{user ? user.name : ''}</span>
         <button type="button" onClick={signOut} className="h-9 rounded-card px-2 text-xs font-semibold text-white/90 hover:bg-white/10">خروج</button>
       </header>
-      <main className="mx-auto w-full max-w-6xl p-3 pb-10"><Outlet /></main>
+      <main className="mx-auto w-full max-w-[1600px] p-3 pb-10"><Outlet /></main>
     </div>
   )
 }
