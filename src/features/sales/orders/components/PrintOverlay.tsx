@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '../../../../ui'
+import { IBack, IPrint } from '../../../../ui/icons'
 
 /** طباعة البرنامج القديم نفسها (نفس HTML وCSS) جوه iframe، متصغّرة على عرض الشاشة، وزرار طباعة */
 export function PrintOverlay({ html, title, onClose }: { html: string; title: string; onClose: () => void }) {
@@ -22,11 +22,11 @@ export function PrintOverlay({ html, title, onClose }: { html: string; title: st
   }
   const doPrint = () => { const w = fr.current?.contentWindow; if (w) { w.focus(); w.print() } }
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-page" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="flex h-14 shrink-0 items-center gap-2 bg-navy px-3 text-white">
-        <Button variant="plain" className="text-white hover:bg-white/10" onClick={onClose} aria-label="رجوع">→ رجوع</Button>
-        <div className="min-w-0 flex-1 truncate text-sm font-bold">{title}</div>
-        <Button variant="gold" onClick={doPrint}>🖨 طباعة</Button>
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#edf0f5]" role="dialog" aria-modal="true" aria-label={title}>
+      <div className="pv-bar">
+        <button type="button" className="pv-ib" onClick={onClose} aria-label="رجوع"><IBack s={22} /></button>
+        <div className="pv-t">{title}</div>
+        <button type="button" className="pv-go" onClick={doPrint}><IPrint s={18} /> طباعة</button>
       </div>
       <div className="flex-1 overflow-auto p-2" ref={body}>
         <div className="mx-auto bg-white shadow" style={{ width: 794 * sc, height: h * sc }}>

@@ -10,14 +10,14 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['fonts/*.woff2', 'fonts/fonts.css', 'icon.svg'],
+      includeAssets: ['fonts/*.woff2', 'fonts/*.ttf', 'fonts/fonts.css', 'icon.svg'],
       manifest: {
         name: 'آيرون جيت — المبيعات', short_name: 'المبيعات', lang: 'ar', dir: 'rtl',
         start_url: './', scope: './', display: 'standalone', background_color: '#f3f4f6', theme_color: '#0f2a52',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,woff2,svg}'],
+        globPatterns: ['**/*.{js,css,html,woff2,ttf,svg}'],
         // never cache Supabase API calls
         navigateFallbackDenylist: [/^\/rest\//, /^\/auth\//],
       },

@@ -14,7 +14,7 @@ export default {
         warn: { DEFAULT: '#a15c00', bg: '#fff3dc' },
         bad: { DEFAULT: '#b42318', bg: '#fdeceb' },
       },
-      fontFamily: { sans: ['"Readex Pro"', 'Tahoma', 'sans-serif'] },
+      fontFamily: { sans: ['Cairo', 'CairoEmb', '"Segoe UI"', 'Tahoma', 'sans-serif'] },
       borderRadius: { card: '12px' },
     },
   },

@@ -71,6 +71,10 @@ export async function login(noStr: string, pass: string): Promise<Profile> {
   const d = p.data
   return { id: d.id, no: d.user_no, name: d.name, role: d.role, active: d.active, perms: d.perms || {}, isConsolidated: d.is_consolidated, defaultCompany: d.default_company || '' }
 }
+/** قائمة الشركات قبل الدخول — نفس شاشة الدخول القديمة (قراءة فقط، ولو مش مسموحة بنكمّل بخطوة اختيار الشركة بعد الدخول) */
+export async function preCompanies(): Promise<{ code: string; name: string }[]> {
+  try { const r = await sb().from('companies').select('code,name,is_active').order('code'); if (r.error) return []; return (r.data || []).filter((c: any) => c.is_active !== false).map((c: any) => ({ code: String(c.code), name: c.name || '' })) } catch { return [] }
+}
 export async function loadCompanies(u: Profile) {
   const cs = await sb().from('companies').select('code,name,is_active').order('code')
   if (cs.error) throw cs.error

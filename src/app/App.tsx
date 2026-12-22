@@ -22,7 +22,7 @@ const router = createHashRouter([
 
 function Gate() {
   const { phase } = useSession()
-  if (phase === 'boot') return <div className="grid min-h-dvh place-items-center bg-navy"><div className="h-10 w-10 animate-spin rounded-full border-4 border-gold border-t-transparent" aria-label="جاري التحميل" /></div>
+  if (phase === 'boot') return <div className="grid min-h-dvh place-items-center bg-[#07122b]"><div className="h-10 w-10 animate-spin rounded-full border-4 border-gold border-t-transparent" aria-label="جاري التحميل" /></div>
   if (phase === 'login') return <Suspense fallback={<Spin />}><LoginPage /></Suspense>
   if (phase === 'company') return <Suspense fallback={<Spin />}><CompanyPage /></Suspense>
   return <RouterProvider router={router} future={{ v7_startTransition: true }} />

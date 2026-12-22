@@ -1,0 +1,195 @@
+/* تصميم ملف 26 (البرنامج القديم) — قيم مقاسة من الشاشة القديمة على 390 و1366 */
+:root{--ig-navy:#0f2545;--ig-gold:#d4a62a;--ig-line:#e3e6ea;--ig-muted:#5b6472}
+body{background:#f3f4f6;font-weight:500}
+.num{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ---------- الشريط العلوي (موبايل) ---------- */
+.ig-top{position:sticky;top:0;z-index:30;height:48px;background:#0f2545;color:#fff;display:flex;align-items:center;gap:6px;padding:4px 10px;box-shadow:0 4px 14px rgba(8,20,40,.22)}
+.ig-top .ib{width:36px;height:36px;flex:none;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#e6edf7}
+.ig-top .co{flex:1;min-width:0;height:36px;border:1px solid rgba(255,255,255,.28);border-radius:999px;display:flex;align-items:center;gap:8px;padding:0 12px 0 10px;font-size:13px;font-weight:600;color:#e9eef6;background:none}
+.ig-top .co span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}
+.ig-top .av{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;color:#3a2a03;background:radial-gradient(circle at 35% 30%,#f7dc7a,#d4a62a 60%,#a97c10);border:2px solid #8a6a12;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.ig-menu{position:absolute;top:52px;left:10px;z-index:40;min-width:200px;background:#fff;border:1px solid #e3e6ea;border-radius:12px;box-shadow:0 10px 30px rgba(10,26,53,.18);padding:6px;color:#1a1f2b}
+.ig-menu .who{padding:8px 10px;border-bottom:1px solid #eef0f3;font-size:13px;font-weight:800}
+.ig-menu .who small{display:block;color:#5b6472;font-weight:600;font-size:11.5px}
+.ig-menu button{display:flex;width:100%;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;font-size:13.5px;font-weight:700;text-align:start}
+.ig-menu button:hover{background:#f4f6fa}
+
+/* ---------- الشريط العلوي (كمبيوتر) ---------- */
+.ig-dtop{position:sticky;top:0;z-index:30}
+.ig-dtop .b1{height:42px;background:linear-gradient(90deg,#0b1d38,#122c52);color:#fff;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid rgba(212,166,42,.35)}
+.ig-dtop .b1 .co{font-size:15px;font-weight:800;color:#f0c44c;display:flex;align-items:center;gap:8px}
+.ig-dtop .b1 .crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#c9d4e6}
+.ig-dtop .b1 .crumb b{color:#fff;font-weight:800;padding:3px 10px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.ig-dtop .b1 .sp{flex:1}
+.ig-dtop .b1 .dt{font-size:12px;font-weight:800;color:#f3e2b0;border:1px solid rgba(212,160,23,.5);background:rgba(255,255,255,.06);border-radius:999px;padding:3px 12px}
+.ig-dtop .b1 .out{height:28px;padding:0 12px;border-radius:8px;border:1px solid #e57373;color:#ffb4b4;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.ig-dtop .b2{height:54px;background:#fff;border-bottom:1px solid #e6e9ef;display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 2px 10px rgba(10,26,53,.05)}
+.ig-dtop .b2 .mod{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:10px;border:1.5px solid #d4a62a;background:linear-gradient(#fffdf6,#fbf3dc);font-size:13.5px;font-weight:800;color:#0f2545}
+.ig-dtop .b2 .cosel{height:36px;min-width:230px;border:1px solid #dfe3ec;border-radius:10px;padding:0 12px;font-size:13px;font-weight:700;color:#1f2937;background:#fff;display:flex;align-items:center;gap:8px}
+.ig-dtop .b2 .sp{flex:1}
+.ig-dtop .b2 .user{display:flex;align-items:center;gap:8px;height:40px;padding:0 6px 0 12px;border:1px solid #e3e6ea;border-radius:12px;background:#fff}
+.ig-dtop .b2 .user .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#3a2a03;background:radial-gradient(circle at 35% 30%,#f7dc7a,#d4a62a 60%,#a97c10)}
+.ig-dtop .b2 .user b{font-size:13px;font-weight:800;line-height:1.1}
+.ig-dtop .b2 .user small{display:block;font-size:10.5px;color:#9a7415;font-weight:700}
+.ig-dtop .b2 .exit{height:36px;padding:0 16px;border-radius:10px;background:linear-gradient(#f6d77a,#d4a62a);color:#2b1d03;font-size:13.5px;font-weight:900;display:flex;align-items:center;gap:6px;border-bottom:2px solid #a67a14}
+.ig-foot{position:fixed;bottom:0;inset-inline:0;height:32px;z-index:20;display:flex;align-items:center;justify-content:center;gap:8px;background:#fbf8ee;border-top:1px solid #ece3c6;font-size:11px;color:#8d7a45;letter-spacing:1px}
+.ig-foot img{width:20px;height:20px;border-radius:50%}
+.ig-foot b{color:#9a7415}
+.ig-main{background:#f7f8fb;min-height:calc(100dvh - 96px);padding:12px 28px 48px}
+
+/* ---------- قائمة الأوامر (موبايل) ---------- */
+.igs{padding:12px 12px 24px;background:#f3f4f6}
+.igs-top{display:flex;gap:8px}
+.igs-pri{flex:1;height:46px;border-radius:12px;background:#d4a62a;color:#0f2545;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
+.igs-ic{width:46px;height:46px;flex:none;border-radius:12px;background:#fff;border:1px solid #e3e6ea;display:grid;place-items:center;color:#0f2545}
+.igs-sr{display:flex;gap:8px;margin-top:14px}
+.igs-search{flex:1;position:relative}
+.igs-search input{width:100%;height:44px;border-radius:12px;border:1px solid #e3e6ea;background:#fff;padding:0 40px 0 12px;font-size:14px;font-weight:500;color:#1a1f2b;outline:0}
+.igs-search input:focus{border-color:#d4a62a;box-shadow:0 0 0 3px rgba(212,166,42,.18)}
+.igs-search svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#5b6472}
+.igs-flt{width:44px;height:44px;flex:none;border-radius:12px;background:#fff;border:1px solid #e3e6ea;display:grid;place-items:center;color:#0f2545;position:relative}
+.igs-flt i{position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;border-radius:9px;background:#d4a62a;color:#0f2545;font-size:10.5px;font-weight:900;font-style:normal;display:grid;place-items:center;padding:0 4px}
+.igs-chips{display:flex;gap:4px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+.igs-chip{flex:none;font-size:11px;font-weight:700;border-radius:18px;padding:4px 9px;background:#fff;border:1px solid #e3e6ea;color:#3f4753;white-space:nowrap}
+.igs-chip.on{background:#0f2545;border-color:#0f2545;color:#fff}
+.igs-cnt{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px;font-size:13px}
+.igs-cnt b{font-weight:800;color:#1a1f2b}
+.igs-cnt span{color:#5b6472;font-weight:500}
+.igs-card{display:block;width:100%;text-align:start;background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:14px;color:#1a1f2b}
+.igs-card .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.igs-lk{color:#d6336c;font-weight:700;font-size:15px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;display:inline-flex;align-items:center;gap:6px}
+.igs-card .nm{font-size:16px;font-weight:700;margin:10px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.igs-card .rw{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #eef0f3;padding:7px 0;font-size:13px}
+.igs-card .rw span{color:#5b6472;font-weight:500}
+.igs-card .rw b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.igs-st{flex:none;display:inline-block;height:26px;padding:0 10px;border-radius:13px;font-size:12px;font-weight:700;line-height:26px;white-space:nowrap;background:#eceef1;color:#3f4753}
+.igs-st.st-pending{background:#fff1d6;color:#7a5200}
+.igs-st.st-open{background:#e6efff;color:#1d4ed8}
+.igs-st.st-ok{background:#e3f5e9;color:#166534}
+.igs-st.st-bad{background:#fde8e6;color:#b42318}
+.igs-card .rw.tot b{color:#0f2545;font-weight:800}
+.igs-card .rw.tot small{font-size:11px;color:#5b6472}
+.igs-sheet{margin-top:10px;background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.igs-sheet label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#5b6472}
+.igs-sheet .full{grid-column:1/-1}
+.ig-inp{height:40px;width:100%;border:1px solid #e3e6ea;border-radius:10px;background:#fff;padding:0 10px;font-size:13.5px;font-weight:600;color:#1a1f2b;outline:0}
+.ig-inp:focus{border-color:#d4a62a;box-shadow:0 0 0 3px rgba(212,166,42,.18)}
+.ig-btn-navy{height:38px;padding:0 16px;border-radius:8px;background:linear-gradient(#1b3f78,#0f2a52);color:#fff;font-size:13px;font-weight:800;border-bottom:2px solid #d4a017;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ig-btn-gold{height:36px;padding:0 14px;border-radius:8px;background:linear-gradient(#f1c94e,#d4a62a);color:#2b1d03;font-size:13px;font-weight:900;border-bottom:2px solid #a67a14;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 5px rgba(166,122,20,.25)}
+.ig-btn-gold:disabled,.ig-btn-navy:disabled{opacity:.55}
+
+/* ---------- قائمة الأوامر (كمبيوتر) ---------- */
+.dk-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dk-kpi{position:relative;background:#fff;border:1px solid #dfe5ef;border-radius:14px;padding:8px 12px;box-shadow:0 4px 16px rgba(10,26,53,.05);text-align:center;overflow:hidden}
+.dk-kpi::after{content:"";position:absolute;inset-block:8px;left:0;width:3px;border-radius:3px;background:linear-gradient(#f0c44c,#c9961a)}
+.dk-kpi span{display:block;font-size:11px;font-weight:600;color:#6a6a6a}
+.dk-kpi b{display:block;font-size:17px;font-weight:800;color:#1a2a44;line-height:1.5}
+.dk-acts{display:flex;align-items:center;gap:10px;margin:14px 0 10px}
+.dk-cnt{height:26px;padding:0 10px;border-radius:999px;border:1px solid #d4a62a;background:#fff8e6;color:#7a5a12;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center}
+.dk-flt{background:#fff;border:1px solid #e8d9b8;border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center}
+.dk-flt .ig-inp{height:38px;border-color:#dfe3ec}
+.dk-flt .q{flex:1.6}
+.dk-flt .s{flex:.8}
+.dk-flt .d{width:140px;flex:none}
+.dk-tblw{margin-top:12px;background:#fff;border:1px solid #e6e9ef;border-radius:12px;overflow:auto}
+.dk-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;color:#1f2937}
+.dk-tbl thead th{position:sticky;top:0;z-index:2;background:linear-gradient(#fdf6e3,#faecbf);color:#4a2b06;font-size:12.5px;font-weight:700;padding:7px 10px;white-space:nowrap;border-bottom:2px solid #c9a24a;text-align:center}
+.dk-tbl thead th button{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.dk-tbl thead th .so{font-size:10px;color:#b08a3a}
+.dk-tbl tbody td{padding:5px 9px;height:45px;text-align:center;font-weight:700;white-space:nowrap;border-bottom:1px solid #eef1f5}
+.dk-tbl tbody tr:nth-child(even) td{background:#fafbfd}
+.dk-tbl tbody tr{cursor:pointer}
+.dk-tbl tbody tr:hover td{background:#fff8e6}
+.dk-tbl .no{color:#8e680b;font-weight:800}
+.dk-tbl tfoot td{padding:10px 9px;font-size:13px;font-weight:700;text-align:center;border-top:3px solid #c9a24a;background:#fbf8ef;color:#1f2937}
+.dk-tbl tfoot .m{color:#78540a}
+.dk-rem{color:#b8871a}
+.dk-chip{display:inline-block;font-size:11px;font-weight:700;border-radius:9px;padding:2px 9px;border:1px solid #bfe3cd;background:#e5f3ea;color:#1f7a4c;white-space:nowrap}
+.dk-chip.w{border-color:#f0d5a0;background:#fff3da;color:#b8871a}
+.dk-chip.b{border-color:#f5c2bd;background:#fdeceb;color:#b42318}
+.dk-chip.n{border-color:#dfe3ec;background:#f4f6fa;color:#5b6472}
+.dk-show{margin-top:8px;font-size:11.5px;color:#6a7385;font-weight:600}
+
+/* ---------- أمر البيع (كمبيوتر) ---------- */
+.dk-bar{position:sticky;top:96px;z-index:15;margin:-12px -28px 10px;height:47px;padding:8px 20px;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#0f2748,#16345f);box-shadow:0 4px 14px rgba(8,21,43,.22);color:#fff}
+.dk-bar .bk{height:30px;padding:0 12px;border-radius:8px;border:1.5px solid #d4a62a;color:#f6e6b4;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.04)}
+.dk-bar h1{font-size:15px;font-weight:900;margin:0}
+.dk-bar .st{font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:#fff3da;color:#8a5a00;border:1px solid #f0d5a0}
+.dk-bar .st.ok{background:#e5f3ea;color:#1f7a4c;border-color:#bfe3cd}
+.dk-bar .sp{flex:1}
+.dk-card{position:relative;background:#fff;border:1px solid #e3e8f1;border-radius:14px;box-shadow:0 4px 16px rgba(10,26,53,.05);margin-bottom:14px}
+.dk-card.acc{border-right:4px solid #24467c}
+.dk-card>.hd{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #eef1f5;background:linear-gradient(90deg,#fbfcfe,#f3f6fb);border-radius:14px 14px 0 0}
+.dk-card>.hd h3{margin:0;font-size:14px;font-weight:900;color:#0f2545;display:flex;align-items:center;gap:8px}
+.dk-card>.hd h3::before{content:"";width:4px;height:18px;border-radius:3px;background:linear-gradient(#f0c44c,#c9961a)}
+.dk-card>.hd .sp{flex:1}
+.dk-card>.bd{padding:12px 14px}
+.dk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px}
+.dk-f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.dk-f.s2{grid-column:span 2}
+.dk-f.s4{grid-column:1/-1}
+.dk-f>label{font-size:12px;font-weight:800;color:#1f2a44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-f>label i{color:#c0392b;font-style:normal;font-weight:900;margin-inline-start:3px}
+.dk-v{min-height:34px;border:1px solid #dfe3ec;border-radius:8px;background:#f5f6f8;padding:4px 10px;font-size:13px;font-weight:700;color:#1f2937;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk-v.ph{color:#9aa3b2;font-weight:600}
+.dk-v.ta{min-height:64px;justify-content:flex-start;align-items:flex-start;text-align:start;white-space:pre-wrap;line-height:1.8}
+.dk-ck{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#1f2a44}
+.dk-ck .bx{width:16px;height:16px;border-radius:4px;border:1.5px solid #b9c2d2;background:#fff;display:grid;place-items:center;color:#fff}
+.dk-ck .bx.on{background:#1f7a4c;border-color:#1f7a4c}
+.dk-sw{width:38px;height:22px;border-radius:999px;background:#cbd5e3;position:relative;flex:none}
+.dk-sw::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.dk-sw.on{background:#d4a62a}
+.dk-sw.on::after{right:auto;left:3px}
+.dk-pipe-chip{display:inline-block;margin-bottom:6px;padding:4px 10px;background:#f7ecc7;color:#4a2b06;border:1px solid #d4a017;border-radius:9px;font-size:11.5px;font-weight:900}
+.dk-pipe{display:flex;align-items:flex-start;padding:10px 14px}
+.dk-ps{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:70px}
+.dk-ps .c{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:2px solid #d7dde8;background:#f4f6fa;color:#9aa3b2}
+.dk-ps.done .c{background:#1f9d60;border-color:#1f9d60;color:#fff}
+.dk-ps.cur .c{background:#f6e3a7;border-color:#d4a62a;color:#8a5a00;box-shadow:0 0 0 4px rgba(212,166,42,.2)}
+.dk-ps.blk .c{background:#fdeceb;border-color:#e57373;color:#b42318}
+.dk-ps b{font-size:12px;font-weight:800;color:#6a7385}
+.dk-ps.done b{color:#1f7a4c}
+.dk-ps.cur b{color:#8a5a00}
+.dk-ps small{font-size:10.5px;color:#8a93a2;font-weight:600;line-height:1}
+.dk-sep{flex:1;height:3px;border-radius:3px;background:#e3e8f1;margin-top:15px}
+.dk-sep.done{background:#1f9d60}
+.dk-exec{display:flex;align-items:center;gap:22px;padding:12px 14px;flex-wrap:wrap}
+.dk-exec h4{margin:0;font-size:14px;font-weight:900;color:#0f2545}
+.dk-exec .k{font-size:12px;color:#6a7385;font-weight:700;display:flex;align-items:baseline;gap:6px}
+.dk-exec .k b{font-size:14px;color:#1f2937;font-weight:900}
+.dk-exec .pl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dk-exec .pl span{min-width:60px;text-align:center;padding:4px 10px;border:1px solid #dfe3ec;border-radius:8px;background:#fff;font-size:12.5px;font-weight:800}
+.dk-items{width:100%;border-collapse:separate;border-spacing:4px 6px;font-size:12.5px}
+.dk-items th{font-size:11.5px;font-weight:800;color:#4a5568;padding:6px 4px;background:#f4f6fa;border-radius:6px;white-space:nowrap}
+.dk-items td{padding:0}
+.dk-items .cv{min-height:32px;border:1px solid #dfe3ec;border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;padding:2px 8px;font-weight:800;white-space:nowrap}
+.dk-items .cv.q{background:#fde2e2;border-color:#f4b9b9}
+.dk-items .cv.mu{background:#f5f6f8;color:#5b6472}
+.dk-items .n{width:24px;height:24px;border-radius:50%;background:#0f2545;color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;margin:auto}
+.dk-items tfoot td{padding:6px 4px}
+.dk-tot{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:10px 14px;margin:0 0 4px;background:#eef4fc;border:1px solid #d6e3f5;border-radius:10px;font-size:13px;font-weight:800;color:#0f2545}
+.dk-tot span{color:#6a7385;font-weight:700;font-size:12px}
+.dk-tot b{font-weight:900}
+.dk-tot .g{margin-inline-start:auto;font-size:16px;color:#0f2545}
+.dk-chg{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.dk-chg th{background:#0f2545;color:#fff;font-weight:800;padding:7px 8px}
+.dk-chg td{padding:7px 8px;border-bottom:1px solid #eef1f5;text-align:center;font-weight:700}
+.dk-note{margin-top:10px;font-size:12px;font-weight:700;color:#b45309}
+.dk-msg{margin-bottom:10px;padding:10px 12px;border-radius:10px;background:#fdeceb;border:1px solid #f5c2bd;color:#b42318;font-size:13px;font-weight:700}
+
+/* ---------- حالات عامة ---------- */
+.ig-empty{background:#fff;border:1px dashed #d3dbe7;border-radius:14px;padding:28px 14px;text-align:center;color:#5b6472;font-weight:700;font-size:14px;line-height:1.9}
+.dk-bar .bk{cursor:pointer}
+.dk-bar .bk.gold{background:linear-gradient(180deg,#f0c44c,#d9a514);color:#0b1e38;border-color:#d9a514}
+.dk-cks{flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:8px 18px!important;justify-content:flex-start}
+.dk-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dk-hs{font-weight:600;font-size:12px;color:#6a7385}
+.dk-chg-h{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;font-weight:700;color:#1f2a44}
+.dk-chg-h b{font-weight:900}
+/* معاينة الطباعة — نفس شريط g2 */
+.pv-bar{flex:none;height:58px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#fff;background:linear-gradient(180deg,#10294c 0%,#0b1e38 100%);position:relative}
+.pv-bar::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,transparent,#d9a514 30%,#d9a514 70%,transparent);opacity:.85}
+.pv-ib{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#dbe4f2;background:none;border:0;cursor:pointer}
+.pv-t{flex:1;min-width:0;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-go{height:42px;padding:0 16px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#f0c44c,#d9a514);color:#0b1e38;font:inherit;font-size:15px;font-weight:900}

@@ -8,7 +8,7 @@ type Phase = 'boot' | 'login' | 'company' | 'ready'
 interface Co { code: string; name: string }
 interface SessionCtx {
   phase: Phase; user: Profile | null; companies: Co[]; co: string; bootError: string
-  signIn: (no: string, pass: string) => Promise<void>
+  signIn: (no: string, pass: string, co?: string) => Promise<void>
   pickCompany: (code: string) => Promise<void>
   signOut: () => Promise<void>
 }
@@ -52,7 +52,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     return () => { off = true }
   }, [afterLogin])
 
-  const signIn = useCallback(async (no: string, pass: string) => { const u = await legacyLogin(no, pass); await afterLogin(u, CUR_CO) }, [afterLogin])
+  const signIn = useCallback(async (no: string, pass: string, coPick?: string) => { const u = await legacyLogin(no, pass); await afterLogin(u, coPick || CUR_CO) }, [afterLogin])
   const pickCompany = useCallback(async (code: string) => { await enterCompany(code); setCoState(code); setPhase('ready') }, [])
   const signOut = useCallback(async () => { try { await sb().auth.signOut() } catch { } S.user = null; setUser(null); setCo(''); setCoState(''); setPhase('login') }, [])
 

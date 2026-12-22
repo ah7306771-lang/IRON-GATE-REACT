@@ -10,7 +10,7 @@ with the legacy print. It never inserts, updates or deletes anything.
 ## Stack
 Vite 5 · React 18 · TypeScript · Tailwind CSS · TanStack Query / Table / Virtual ·
 react-hook-form + zod · @supabase/supabase-js · react-router (hash, RTL) · vite-plugin-pwa ·
-font: Readex Pro (bundled, works offline).
+font: Cairo (legacy TTF) (bundled, works offline).
 
 ## Environment variables
 Copy `.env.example` to `.env` and fill:
