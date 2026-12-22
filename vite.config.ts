@@ -25,6 +25,15 @@ export default defineConfig({
   ],
   build: {
     outDir: 'dist', sourcemap: false,
-    rollupOptions: { output: { manualChunks: { react: ['react', 'react-dom', 'react-router-dom'], supabase: ['@supabase/supabase-js'], tanstack: ['@tanstack/react-query', '@tanstack/react-table', '@tanstack/react-virtual'] } } },
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (!id.includes('node_modules')) return
+          if (/[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|@remix-run|use-sync-external-store)[\\/]/.test(id)) return 'react'
+          if (id.includes('@supabase')) return 'supabase'
+          if (id.includes('@tanstack')) return 'tanstack'
+        },
+      },
+    },
   },
 })

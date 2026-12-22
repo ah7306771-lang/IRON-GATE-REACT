@@ -6,3 +6,4 @@ dist
 src/demo/data.json
 src/demo/logo.txt
 src/demo/stamp.txt
+*.tsbuildinfo
