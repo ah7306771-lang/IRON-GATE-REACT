@@ -21,19 +21,12 @@ function seed() {
   T.warehouses = F.warehouses.map((c: any, i: number) => ({ id: c.id, parent_id: c.parentId || null, code: c.code, name: c.name, sort: i }))
   T.sales_departments = F.salesDepts.map((c: any, i: number) => ({ code: c.code, name: c.name, sort: i }))
   T.sales_reps = F.salesReps.map((c: any, i: number) => ({ code: c.code, name: c.name, dept_code: c.deptCode, phone: c.phone, commission_pct: c.commissionPct, sort: i }))
-  T.sales_services = [{ code: 'SV1', name: 'نقل', sort: 0 }, { code: 'SV2', name: 'تحميل', sort: 1 }]
   T.settings = [{ id: 1, data: F.settings }]
-  T.sale_orders = F.saleOrders.map((o: any) => ({ ...o.h, deleted_at: null }))
-  T.sale_order_items = []
-  F.saleOrders.forEach((o: any) => o.items.forEach((it: any) => T.sale_order_items.push({ ...it, sale_order_id: o.h.id })))
+  T.sales_services = (F.services || []).map((c: any, i: number) => ({ code: c.code, name: c.name, sort: i }))
   T.app_counters = [{ name: 'soNextNum', value: 120 }]
-  T.sale_order_terms = []; T.sale_order_payment_plans = []; T.sale_order_postings = []
-  T.treasury_entries = []; T.audit_log = []; T.alert_events = []; T.purchase_orders = []; T.purchase_order_items = []
-  // بوليصة مرحّلة واحدة على الأمر المفتوح علشان يبان الباقي والوزن الفعلي
-  const open = T.sale_orders.find(o => !o.closed)
-  T.shipments = open ? [{ id: 'SH-1', is_posted: true, date: open.so_date, policy_no: '5001', sale_order_id: open.id, sale_order_no: open.order_no, doc_kind: 'purchase', return_of: null, extra: {}, deleted_at: null }] : []
-  const firstIt = open ? T.sale_order_items.find(x => x.sale_order_id === open.id) : null
-  T.shipment_items = firstIt ? [{ shipment_id: 'SH-1', line_no: 1, diameter: firstIt.diameter, type: firstIt.type, actual_weight: Math.max(1, Math.round(Number(firstIt.qty) / 2)) }] : []
+  T.audit_log = []; T.alert_events = []; T.purchase_orders = []; T.purchase_order_items = []
+  // جداول أوامر البيع والبوالص والتحصيلات زي ما راجعة من السيرفر بالظبط (صفوف خام)
+  for (const k of ['sale_orders', 'sale_order_items', 'shipments', 'shipment_items', 'treasury_entries', 'sale_order_terms', 'sale_order_payment_plans', 'sale_order_postings']) T[k] = (F.raw?.[k] || []).map((r: Row) => ({ ...r }))
 }
 seed()
 
