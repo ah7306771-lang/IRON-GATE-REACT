@@ -45,13 +45,14 @@ export function buildMaps(): ListMaps {
 export interface PipeStep { k: string; t: string; ic: string; done: boolean; blocked?: boolean; sub?: string }
 export function pipeSteps(o: SaleOrder, M: ListMaps, saved: boolean): PipeStep[] {
   const p = M.pm.get(String(o.id)) || { ship: '', inv: '' }
-  const tot = solOrderValue(o), pd = M.paid.get(String(o.id)) || 0
+  // gzPipeMini: نفس القديم بالظبط — الإجمالي من grandTotal/total المحفوظ، مش من solOrderValue
+  const tot = +(o.grandTotal || o.total || 0), pd = M.paid.get(String(o.id)) || 0
   let appr = ''; try { appr = soApprStatus(o) || '' } catch { }
   const pct = tot > 0 ? Math.round(pd / tot * 100) : 0
   return [
-    { k: 'q', t: 'عرض سعر', ic: 'quote', done: !!(o.quoteNo || o.quoteId), sub: o.quoteNo ? '#' + o.quoteNo : '' },
-    { k: 'o', t: 'أمر بيع', ic: 'receipt', done: saved && !!o.orderNo, sub: saved && o.orderNo ? '#' + o.orderNo : '' },
-    { k: 'a', t: 'اعتماد', ic: 'appr', done: saved && appr === 'approved', blocked: appr === 'rejected' },
+    { k: 'q', t: 'عرض سعر', ic: 'quote', done: !!o.quoteNo, sub: o.quoteNo ? '#' + o.quoteNo : '' },
+    { k: 'o', t: 'أمر بيع', ic: 'receipt', done: !!o.orderNo, sub: o.orderNo ? '#' + o.orderNo : '' },
+    { k: 'a', t: 'اعتماد', ic: 'appr', done: appr === 'approved', blocked: appr === 'rejected' },
     { k: 's', t: 'بوليصة', ic: 'truck', done: !!p.ship, sub: p.ship ? '#' + p.ship : '' },
     { k: 'i', t: 'فاتورة', ic: 'invoice', done: !!(p.inv || o.invoiceNo), sub: p.inv ? '#' + p.inv : '' },
     { k: 'c', t: 'محصّل', ic: 'coin', done: pct >= 100, sub: pct + '%' },
@@ -59,7 +60,9 @@ export function pipeSteps(o: SaleOrder, M: ListMaps, saved: boolean): PipeStep[]
 }
 export function pipeCur(st: PipeStep[]) { for (let i = 0; i < st.length; i++) if (st[i].blocked || !st[i].done) return i; return -1 }
 
-export interface ListFilter { q: string; status: string; from: string; to: string; sk: string; sd: 'asc' | 'desc' }
+// cust و rep زيادة على القديم (ملف المواصفات طالبهم)
+export interface ListFilter { q: string; status: string; from: string; to: string; cust: string; rep: string; sk: string; sd: 'asc' | 'desc' }
+export const emptyFilter: ListFilter = { q: '', status: '', from: '', to: '', cust: '', rep: '', sk: '', sd: 'desc' }
 const TEXT: Record<string, number> = { no: 0, date: 0, cust: 1, sup: 1, rep: 1, st: 1 }
 export const nextSort = (f: ListFilter, k: string): Pick<ListFilter, 'sk' | 'sd'> => (f.sk === k ? { sk: k, sd: f.sd === 'asc' ? 'desc' : 'asc' } : { sk: k, sd: TEXT[k] ? 'asc' : 'desc' })
 const cmp = (a: any, b: any) => (typeof a === 'number' && typeof b === 'number' ? a - b : String(a ?? '').localeCompare(String(b ?? ''), 'ar', { numeric: true, sensitivity: 'base' }))
@@ -74,6 +77,8 @@ export function filterRows(f: ListFilter, M: ListMaps) {
     const d = String(o.date || '').slice(0, 10)
     if (f.from && (!d || d < f.from)) return false
     if (f.to && (!d || d > f.to)) return false
+    if (f.cust && (o.customer || '') !== f.cust) return false
+    if (f.rep && (o.rep || '') !== f.rep) return false
     return true
   }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.orderNo).localeCompare(String(a.orderNo), undefined, { numeric: true }))
   if (f.sk) {
@@ -118,3 +123,18 @@ export function downloadXls(rows: SaleOrder[], M: ListMaps) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'أوامر_البيع_' + new Date().toISOString().slice(0, 10) + '.xls'
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 500)
 }
+
+/** soListApprCells — اعتماد المبيعات واعتماد الحسابات (نفس الكلمات والألوان) */
+export const APPR_L: Record<string, string> = { approved: 'معتمد', pending: 'بانتظار', rejected: 'مرفوض' }
+export const apprTone = (v: string) => (v === 'approved' ? 'ok' : v === 'rejected' ? 'bad' : 'warn') as 'ok' | 'bad' | 'warn'
+export function apprCells(o: SaleOrder): { sales: string; acct: string } | null {
+  let sa = 'none', ac = 'none'
+  try { sa = soApprStatus(o); ac = sa === 'none' ? 'none' : acctStatus(o) } catch { }
+  return sa === 'none' ? null : { sales: sa, acct: ac }
+}
+/** soListStatus */
+export const listStatus = (o: SaleOrder) => (o.closed ? 'مقفول' : 'مفتوح')
+/** partyWithCode('customers', name) */
+export function partyWithCode(name: string) { const x = S.customers.find(p => p && p.name === name); return x && x.code ? `${x.code} — ${name}` : name || '' }
+/** solDmy */
+export function solDmy(s: unknown) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? m[3] + '/' + m[2] + '/' + m[1] : String(s || '') }

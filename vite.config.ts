@@ -23,5 +23,8 @@ export default defineConfig({
       },
     }),
   ],
-  build: { outDir: 'dist', sourcemap: false },
+  build: {
+    outDir: 'dist', sourcemap: false,
+    rollupOptions: { output: { manualChunks: { react: ['react', 'react-dom', 'react-router-dom'], supabase: ['@supabase/supabase-js'], tanstack: ['@tanstack/react-query', '@tanstack/react-table', '@tanstack/react-virtual'] } } },
+  },
 })
