@@ -73,7 +73,10 @@ export async function login(noStr: string, pass: string): Promise<Profile> {
 }
 /** قائمة الشركات قبل الدخول — نفس شاشة الدخول القديمة (قراءة فقط، ولو مش مسموحة بنكمّل بخطوة اختيار الشركة بعد الدخول) */
 export async function preCompanies(): Promise<{ code: string; name: string }[]> {
-  try { const r = await sb().from('companies').select('code,name,is_active').order('code'); if (r.error) return []; return (r.data || []).filter((c: any) => c.is_active !== false).map((c: any) => ({ code: String(c.code), name: c.name || '' })) } catch { return [] }
+  // نفس القديم: دالة القراءة list_companies_public قبل الدخول، وبعدها الجدول، وبعدها الأسماء المحفوظة على الجهاز
+  try { const r = await sb().rpc('list_companies_public'); if (!r.error && Array.isArray(r.data) && r.data.length) return r.data.map((c: any) => ({ code: String(c.code), name: c.name || '' })) } catch { /* next */ }
+  try { const r = await sb().from('companies').select('code,name,is_active').order('code'); if (!r.error && r.data && r.data.length) return r.data.filter((c: any) => c.is_active !== false).map((c: any) => ({ code: String(c.code), name: c.name || '' })) } catch { /* next */ }
+  try { const m = JSON.parse(localStorage.getItem('ig_company_names') || '{}'); return Object.keys(m).map(k => ({ code: k, name: String(m[k] || '') })) } catch { return [] }
 }
 export async function loadCompanies(u: Profile) {
   const cs = await sb().from('companies').select('code,name,is_active').order('code')

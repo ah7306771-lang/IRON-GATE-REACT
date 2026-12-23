@@ -4,6 +4,12 @@ import './index.css'
 import './styles/legacy.css'
 import './styles/legacy-g2.css'
 import './styles/legacy-login.css'
+import './styles/legacy-so-desk-base.css'
+import './styles/legacy-so-desk.css'
+import './styles/legacy-g2-edit.css'
+import './styles/legacy-g2-fix.css'
+import './styles/legacy-so-menu.css'
+import './styles/legacy-dlg.css'
 import App from './app/App'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>)

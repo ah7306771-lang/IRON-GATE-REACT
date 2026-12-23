@@ -1,0 +1,3 @@
+
+/* Tailwind preflight يخلّي لون البوردر الافتراضي رمادي؛ القديم لونه currentColor */
+:where(.so-dk-root) *, :where(.so-dk-root) *::before, :where(.so-dk-root) *::after { border-color: currentColor; }

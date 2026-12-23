@@ -1,0 +1,13 @@
+/* قائمة خيارات أمر البيع — منقولة من ig-so-menu-css في ملف 26 */
+.ig-so-mn{position:fixed;inset:0;z-index:2147483000;direction:rtl;font-family:inherit}
+.ig-so-mn .mn-p{position:absolute;width:300px;max-height:calc(100vh - 24px);overflow:auto;background:#fff;border:1px solid #e3e8f0;border-radius:14px;box-shadow:0 18px 44px rgba(15,37,69,.28);padding:6px;box-sizing:border-box}
+.ig-so-mn .mn-h{display:none}
+.ig-so-mn button.mn-i{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:7px 10px;border:0;border-radius:9px;background:none;color:#13294b;font-family:inherit;font-size:14px;font-weight:700;line-height:1.4;text-align:right;cursor:pointer;box-shadow:none}
+.ig-so-mn button.mn-i:hover,.ig-so-mn button.mn-i:focus-visible{background:#f3f6fb;outline:none}
+.ig-so-mn .mn-i svg{flex:0 0 20px;width:20px;height:20px;color:#1d4ed8}
+.ig-so-mn .mn-i.main{font-size:15px}.ig-so-mn .mn-i.main svg{color:#b7860b}
+.ig-so-mn .mn-i small{display:block;font-size:11.5px;font-weight:500;color:#64748b}
+.ig-so-mn .mn-i .n{margin-inline-start:auto;background:#fdf3d6;color:#7a5600;border-radius:99px;padding:1px 9px;font-size:12px}
+.ig-so-mn .mn-i.red,.ig-so-mn .mn-i.red svg{color:#b91c1c}
+.ig-so-mn hr{border:0;border-top:1px solid #e9edf4;margin:5px 8px}
+@media(max-width:820px){.ig-so-mn{background:rgba(15,23,42,.5)}.ig-so-mn .mn-p{inset:auto 0 0 0!important;width:100%;max-height:86vh;border-radius:20px 20px 0 0;padding:8px 12px calc(14px + env(safe-area-inset-bottom))}.ig-so-mn .mn-h{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 8px;font-weight:800;font-size:17px;color:#13294b}.ig-so-mn .mn-h button{width:40px;height:40px;border:1px solid #e3e8f0;border-radius:10px;background:#fff;color:#13294b;font-size:17px}.ig-so-mn button.mn-i{min-height:48px;font-size:15px}}

@@ -1,0 +1,90 @@
+/* مقاسات وألوان شاشة أمر البيع على الموبايل زي ملف 26 بالظبط (اتقاست من البرنامج القديم نفسه) */
+:is(.g2,.g2sh) div.g2-ttl>div.t>h2{line-height:22.95px!important;letter-spacing:-0.2px!important}
+:is(.g2,.g2sh) div.t>h2>span.num{line-height:22.95px!important;letter-spacing:-0.2px!important}
+:is(.g2,.g2sh) nav.g2-steps>span.g2-step>b{font-size:11px!important;line-height:17.05px!important}
+:is(.g2,.g2sh) div.g2-tabs-wrap>div.g2-tabs>button.g2-tab{font-size:13.5px!important;border-radius:10px!important;line-height:20.25px!important}
+:is(.g2,.g2sh) div.g2-scroll>section.g2-panel>div.g2-card{padding-top:11px!important;padding-right:11px!important;padding-bottom:11px!important;padding-left:11px!important;border-radius:14px!important}
+:is(.g2,.g2sh) div.g2-grid2>div.g2-f>label{font-size:11px!important;line-height:13.75px!important;margin-bottom:5px!important}
+:is(.g2,.g2sh) div.g2-f>label>span.g2-req{font-size:11px!important;line-height:13.75px!important}
+:is(.g2,.g2sh) div.g2-grid2>div.g2-f>div.g2-box.order-no{font-size:15px!important;padding-top:0px!important;padding-bottom:0px!important;min-height:40px!important;border-radius:12px!important;line-height:22.5px!important}
+:is(.g2,.g2sh) div.g2-f>div.g2-box.order-no>input.inp{font-size:14px!important;font-weight:600!important;color:rgb(26, 31, 43)!important;min-height:44px!important;line-height:18.2px!important}
+:is(.g2,.g2sh) div.g2-grid2>div.g2-f>div.date.g2-box{font-size:15px!important;padding-top:0px!important;padding-bottom:0px!important;min-height:40px!important;border-radius:12px!important;line-height:22.5px!important}
+:is(.g2,.g2sh) div.g2-f>div.date.g2-box>input.g2-dt{font-size:14px!important;font-weight:700!important;color:rgb(26, 31, 43)!important;min-height:44px!important;line-height:18.2px!important}
+:is(.g2,.g2sh) div.g2-card>div.g2-f>label{font-size:11px!important;line-height:13.75px!important;margin-bottom:5px!important}
+:is(.g2,.g2sh) div.g2-card>div.g2-f>button.g2-party{padding-top:8px!important;padding-right:10px!important;padding-bottom:8px!important;padding-left:10px!important;min-height:62px!important;border-radius:14px!important}
+:is(.g2,.g2sh) div.g2-f>button.g2-party>span.g2-ava{font-size:17px!important;border-radius:13px!important;line-height:25.5px!important}
+:is(.g2,.g2sh) button.g2-party>span.who>span.name{font-size:15px!important;line-height:18.75px!important}
+:is(.g2,.g2sh) button.g2-party>span.who>span.meta{font-size:11.5px!important;line-height:14.95px!important}
+:is(.g2,.g2sh) div.g2-f>button.g2-party>span.g2-ava.gold{font-size:17px!important;border-radius:13px!important;line-height:25.5px!important}
+:is(.g2,.g2sh) div.g2-card>div.g2-sec>span.ic{border-radius:7px!important}
+:is(.g2,.g2sh) div.g2-card>div.g2-sec>h3{font-size:15px!important;color:rgb(26, 31, 43)!important;line-height:21px!important;letter-spacing:-0.2px!important}
+:is(.g2,.g2sh) div.g2-grid2>div.g2-f>button.g2-box{font-size:15px!important;padding-top:0px!important;padding-bottom:0px!important;min-height:40px!important;border-radius:12px!important;line-height:22.5px!important}
+:is(.g2,.g2sh) div.g2-f>button.g2-box>span.val{font-size:13px!important;line-height:19.5px!important}
+:is(.g2,.g2sh) div.g2-grid2>div.g2-f>div.g2-box{font-size:15px!important;padding-top:0px!important;padding-bottom:0px!important;min-height:40px!important;border-radius:12px!important;line-height:22.5px!important}
+:is(.g2,.g2sh) div.g2-f>div.g2-box>input.inp{font-weight:600!important;color:rgb(26, 31, 43)!important;min-height:44px!important;line-height:18.2px!important}
+:is(.g2,.g2sh) div.g2-scroll>section.g2-panel>div.g2-card.g2-fold{padding-top:0px!important;padding-right:0px!important;padding-bottom:0px!important;padding-left:0px!important;border-radius:14px!important}
+:is(.g2,.g2sh) footer.g2-dock{min-height:0px!important}
+:is(.g2,.g2sh) footer.g2-dock>button.g2-icbtn{border-radius:13px!important}
+:is(.g2,.g2sh) footer.g2-dock>button.g2-save{font-size:15px!important;padding-right:18px!important;padding-left:18px!important;border-radius:13px!important;line-height:22.5px!important}
+:is(.g2,.g2sh) div.g2-ch-head>div.head-tx>h3{font-weight:700!important;letter-spacing:-0.2px!important}
+:is(.g2,.g2sh) div.g2-ch.g2-sheet>div.g2-ch-search>label.g2-sbox{font-weight:700!important;color:rgb(42, 42, 42)!important;line-height:21.7px!important}
+:is(.g2,.g2sh) div.g2-ch-search>label.g2-sbox>input{font-size:16px!important;padding-top:11px!important;padding-right:12px!important;padding-bottom:11px!important;padding-left:12px!important;border-radius:11px!important;line-height:24.8px!important}
+:is(.g2,.g2sh) section.g2-panel>div.g2-items>div.g2-card.g2-empty{padding-top:18px!important;padding-right:10px!important;padding-bottom:18px!important;padding-left:10px!important;border-radius:14px!important}
+:is(.g2,.g2sh) section.g2-panel>div.g2-card>div.g2-trow{font-size:13px!important;line-height:19.5px!important}
+:is(.g2,.g2sh) div.g2-card>div.g2-trow>span{font-size:13px!important;line-height:19.5px!important}
+:is(.g2,.g2sh) div.g2-card>div.g2-trow>span.num.v{font-size:13px!important;line-height:19.5px!important}
+:is(.g2,.g2sh) div.g2-sh-head>div.head-tx>h3{font-weight:700!important;letter-spacing:-0.2px!important}
+:is(.g2,.g2sh) div.g2-big>div.g2-qin>input{font-size:16px!important;padding-top:11px!important;padding-right:12px!important;padding-bottom:11px!important;padding-left:12px!important;border-radius:11px!important;line-height:24px!important}
+:is(.g2,.g2sh) div.g2-it-body>div.g2-pin>input{font-size:16px!important;padding-top:11px!important;padding-right:12px!important;padding-bottom:11px!important;padding-left:12px!important;border-radius:11px!important;line-height:24px!important}
+:is(.g2,.g2sh) div.g2-it-body>div.g2-drow>input{font-size:16px!important;padding-top:11px!important;padding-right:12px!important;padding-bottom:11px!important;padding-left:12px!important;line-height:24px!important}
+:is(.g2,.g2sh) div.g2-grid2>div.g2-f>input.g2-box{font-size:16px!important;padding-top:11px!important;padding-bottom:11px!important;border-radius:11px!important;line-height:24px!important}
+:is(.g2,.g2sh) section.g2-panel>div.g2-items>div.g2-card.g2-item.g2-iv{padding-bottom:12px!important;border-radius:14px!important}
+:is(.g2,.g2sh) div.g2-iv-head>div.g2-iv-t>b{font-size:14px!important;font-weight:700!important;line-height:18.9px!important}
+:is(.g2,.g2sh) div.g2-iv-head>div.g2-iv-t>small{line-height:15px!important}
+:is(.g2,.g2sh) div.g2-grid2>div.full.g2-f>label{font-size:11px!important;line-height:13.75px!important;margin-bottom:5px!important}
+:is(.g2,.g2sh) div.g2-grid2>div.full.g2-f>div.g2-box.ro{padding-top:0px!important;padding-bottom:0px!important;min-height:38px!important}
+:is(.g2,.g2sh) div.full.g2-f>div.g2-box.ro>span.val{font-size:13px!important;line-height:19.5px!important}
+:is(.g2,.g2sh) div.g2-grid2>div.g2-f>div.g2-box.ro{padding-top:0px!important;padding-bottom:0px!important;min-height:38px!important}
+:is(.g2,.g2sh) div.g2-f>div.g2-box.ro>span.val{font-size:13px!important;line-height:19.5px!important}
+:is(.g2,.g2sh) div.g2-grid2>div.g2-f>div.g2-box.qbx.ro{padding-right:12px!important;padding-left:12px!important;min-height:38px!important}
+:is(.g2,.g2sh) div.g2-f>div.g2-box.qbx.ro>span.num.val{font-size:13px!important;line-height:19.5px!important}
+:is(.g2,.g2sh) div.g2-box.qbx.ro>span.num.val>small{font-size:12px!important;line-height:15px!important}
+:is(.g2,.g2sh) div.g2-box.ro>span.val>span.num{font-size:13px!important;line-height:19.5px!important}
+:is(.g2,.g2sh) div.g2-items>div.g2-card.g2-item.g2-iv>div.g2-iv-tot{font-size:12px!important;line-height:18px!important}
+:is(.g2,.g2sh) div.g2-card.g2-item.g2-iv>div.g2-iv-tot>span{font-size:12px!important;line-height:18px!important}
+:is(.g2,.g2sh) div.g2-card.g2-item.g2-iv>div.g2-iv-tot>b.num{font-size:12px!important;font-weight:700!important;line-height:18px!important}
+:is(.g2,.g2sh) div.g2-iv-tot>b.num>small{font-size:12px!important;font-weight:700!important;color:rgb(106, 106, 106)!important;line-height:15px!important}
+:is(.g2,.g2sh) div.g2-card>div>div.g2-trow{font-size:13px!important;line-height:19.5px!important}
+:is(.g2,.g2sh) div>div.g2-trow>span{font-size:13px!important;line-height:19.5px!important}
+:is(.g2,.g2sh) div>div.g2-trow>span.g2-disc{font-size:13px!important;line-height:19.5px!important}
+:is(.g2,.g2sh) div.g2-trow>span.g2-disc>span.g2-seg{font-size:13px!important;line-height:19.5px!important}
+:is(.g2,.g2sh) div>div.g2-trow>span.num.v{font-size:13px!important;line-height:19.5px!important}
+:is(.g2,.g2sh) div.g2-card>div>div.g2-trow.grand{font-size:13px!important;line-height:19.5px!important}
+:is(.g2,.g2sh) div>div.g2-trow.grand>span.v{font-size:19px!important;line-height:28.5px!important}
+:is(.g2,.g2sh) div.g2-trow.grand>span.v>span.num{font-size:19px!important;line-height:28.5px!important}
+:is(.g2,.g2sh) div.g2-trow.grand>span.v>small{font-size:12px!important;line-height:15px!important}
+:is(.g2,.g2sh) div.total>div.a>small{font-size:12px!important;line-height:15px!important}
+:is(.g2,.g2sh) section.g2-panel>div.g2-real>div.card{padding-top:0px!important;padding-right:0px!important;padding-bottom:0px!important;padding-left:0px!important;margin-bottom:12px!important;box-shadow:none!important;border-color:rgb(227, 230, 234)!important}
+:is(.g2,.g2sh) div.g2-real>div.card>div.head{padding-top:12px!important;padding-right:14px!important;padding-bottom:4px!important;padding-left:14px!important;margin-bottom:0px!important;gap:8px!important}
+:is(.g2,.g2sh) div.card>div.head>h3{font-weight:700!important;color:rgb(91, 100, 114)!important;line-height:18.2px!important;letter-spacing:-0.2px!important;gap:8px!important}
+:is(.g2,.g2sh) div.g2-real>div.card>div.body{padding-right:14px!important;padding-bottom:4px!important;padding-left:14px!important}
+:is(.g2,.g2sh) div.card>div.body>div.so-grid{gap:8px!important}
+:is(.g2,.g2sh) div.so-grid>div.fld>label{font-size:10.5px!important;font-weight:600!important;color:rgb(91, 100, 114)!important;line-height:14.7px!important;gap:6px!important}
+:is(.g2,.g2sh) div.so-grid>div.fld>input.inp.num{font-weight:600!important;color:rgb(26, 31, 43)!important;background-color:rgb(255, 255, 255)!important;padding-right:8px!important;padding-left:8px!important;border-radius:12px!important;line-height:18.2px!important;border-color:rgb(227, 230, 234)!important}
+:is(.g2,.g2sh) div.card>div.body>p{font-size:12px!important;color:rgb(91, 100, 114)!important;line-height:20.4px!important;margin-top:8px!important;margin-bottom:10px!important}
+:is(.g2,.g2sh) div.body>p>b{font-size:12px!important;color:rgb(91, 100, 114)!important;line-height:20.4px!important}
+:is(.g2,.g2sh) div.so-grid>div.fld.so-notes-fld>label{font-size:13px!important;font-weight:600!important;color:rgb(91, 100, 114)!important;line-height:18.2px!important;margin-bottom:6px!important;gap:6px!important}
+:is(.g2,.g2sh) div.so-grid>div.fld.so-notes-fld>textarea.inp{color:rgb(26, 31, 43)!important;background-color:rgb(255, 255, 255)!important;padding-right:12px!important;padding-left:12px!important;min-height:90px!important;border-radius:12px!important;line-height:21.7px!important;box-shadow:rgba(0, 0, 0, 0.04) 0px 1px 0px 0px inset!important;border-color:rgb(227, 230, 234)!important}
+:is(.g2,.g2sh) [hidden]{display:none!important}
+/* ارتفاعات العناصر زي القديم */
+.g2 nav.g2-steps .g2-pip{width:19px!important;height:19px!important}
+.g2 .g2-tabs>.g2-tab{height:36px!important;min-height:36px!important}
+:is(.g2,.g2sh) button.g2-box{min-height:46px!important}
+.g2 .g2-party>.g2-ava{width:44px!important;height:44px!important}
+.g2 .g2-sec>.ic{width:22px!important;height:22px!important}
+.g2 .g2-dock>.g2-icbtn{width:44px!important;height:46px!important}
+.g2 .g2-dock>.g2-save{height:46px!important}
+.g2 .g2-dock{min-height:0!important}
+/* زرار «ج» في الخصم بنفس لون القديم (ذهبي) */
+:is(.g2,.g2sh) .g2-seg>button.igx-bg:not([aria-pressed="true"]){background:linear-gradient(#e8b92f,#d4a017)!important;color:#0f2a52!important;border-radius:8px!important;border-bottom:2px solid #0f2a52!important;box-shadow:0 2px 5px rgba(15,42,82,.25)!important}
+.g2 .g2-disc>input{min-width:0;flex:1 1 auto}

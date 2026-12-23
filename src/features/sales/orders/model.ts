@@ -43,16 +43,18 @@ export function buildMaps(): ListMaps {
   return { aw, paid, pm }
 }
 export interface PipeStep { k: string; t: string; ic: string; done: boolean; blocked?: boolean; sub?: string }
-export function pipeSteps(o: SaleOrder, M: ListMaps, saved: boolean): PipeStep[] {
+export function pipeSteps(o: SaleOrder, M: ListMaps, saved: boolean, editor = false): PipeStep[] {
   const p = M.pm.get(String(o.id)) || { ship: '', inv: '' }
   // gzPipeMini: نفس القديم بالظبط — الإجمالي من grandTotal/total المحفوظ، مش من solOrderValue
   const tot = +(o.grandTotal || o.total || 0), pd = M.paid.get(String(o.id)) || 0
   let appr = ''; try { appr = soApprStatus(o) || '' } catch { }
+  // شاشة الأمر في القديم (gzDealPipeline): الحالة من appr.status بس، ولو مفيش يبقى مقفول = معتمد
+  if (editor) appr = (o as any).appr && (o as any).appr.status || (o.closed ? 'approved' : '')
   const pct = tot > 0 ? Math.round(pd / tot * 100) : 0
   return [
     { k: 'q', t: 'عرض سعر', ic: 'quote', done: !!o.quoteNo, sub: o.quoteNo ? '#' + o.quoteNo : '' },
     { k: 'o', t: 'أمر بيع', ic: 'receipt', done: !!o.orderNo, sub: o.orderNo ? '#' + o.orderNo : '' },
-    { k: 'a', t: 'اعتماد', ic: 'appr', done: appr === 'approved', blocked: appr === 'rejected' },
+    { k: 'a', t: 'اعتماد', ic: 'appr', done: appr === 'approved', blocked: appr === 'rejected', sub: editor ? (({ approved: 'معتمد', pending: 'بانتظار الاعتماد', rejected: 'مرفوض', draft: 'مسودة' } as Record<string, string>)[appr] || appr || '') : '' },
     { k: 's', t: 'بوليصة', ic: 'truck', done: !!p.ship, sub: p.ship ? '#' + p.ship : '' },
     { k: 'i', t: 'فاتورة', ic: 'invoice', done: !!(p.inv || o.invoiceNo), sub: p.inv ? '#' + p.inv : '' },
     { k: 'c', t: 'محصّل', ic: 'coin', done: pct >= 100, sub: pct + '%' },

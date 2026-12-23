@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { can } from '../../../../lib/legacy/perm'
 import { useWindowVirtualizer } from '@tanstack/react-virtual'
 import { ColumnDef, flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 import { S, SaleOrder } from '../../../../lib/legacy/store'
@@ -71,14 +72,15 @@ function MobileList({ rows, onOpen }: { rows: RowVM[]; onOpen: (o: SaleOrder) =>
     </div>
   )
 }
-function MobileView({ rows, f, set, onOpen, onPrint, onXls, refetch, fetching }: VP) {
+function MobileView({ rows, f, set, onOpen, onPrint, onXls, refetch, fetching, onNew }: VP) {
   const [open, setOpen] = useState(false)
   const { custs, reps } = useLists()
   const n = [f.from, f.to, f.cust, f.rep].filter(Boolean).length
   return (
     <div className="igs">
       <div className="igs-top">
-        <button type="button" className="igs-pri" onClick={onPrint}><IPrint s={20} />طباعة القائمة</button>
+        {onNew && <button type="button" className="igs-pri igs-new" onClick={onNew}>+ أمر بيع جديد</button>}
+        <button type="button" className={onNew ? 'igs-ic' : 'igs-pri'} onClick={onPrint} aria-label="طباعة القائمة"><IPrint s={20} />{onNew ? null : 'طباعة القائمة'}</button>
         <button type="button" className="igs-ic" onClick={onXls} aria-label="تصدير Excel"><span style={{ fontSize: 12, fontWeight: 900 }}>XLS</span></button>
         <button type="button" className="igs-ic" onClick={refetch} disabled={fetching} aria-label="تحديث"><IRefresh s={18} className={fetching ? 'animate-spin' : ''} /></button>
       </div>
@@ -175,11 +177,12 @@ function DesktopTable({ rows, M, f, set, onOpen }: { rows: RowVM[]; M: ListMaps;
     </div>
   )
 }
-function DesktopView({ rows, total, M, f, set, onOpen, onPrint, onXls, refetch, fetching }: VP & { M: ListMaps; total: number }) {
+function DesktopView({ rows, total, M, f, set, onOpen, onPrint, onXls, refetch, fetching, onNew }: VP & { M: ListMaps; total: number }) {
   return (
     <div>
       <Kpis />
       <div className="dk-acts">
+        {onNew && <button type="button" className="ig-btn-gold" onClick={onNew}>+ أمر بيع جديد</button>}
         <button type="button" className="ig-btn-gold" onClick={onXls}>Excel <IDown s={14} /></button>
         <button type="button" className="ig-btn-navy" onClick={onPrint}>طباعة <IPrint s={15} /></button>
         <span className="dk-cnt">{rows.length === total ? `${rows.length} سجل` : `${rows.length} من ${total} سجل`}</span>
@@ -201,7 +204,7 @@ function DesktopView({ rows, total, M, f, set, onOpen, onPrint, onXls, refetch, 
   )
 }
 
-interface VP { rows: RowVM[]; f: ListFilter; set: (p: Partial<ListFilter>) => void; onOpen: (o: SaleOrder) => void; onPrint: () => void; onXls: () => void; refetch: () => void; fetching: boolean }
+interface VP { onNew?: () => void; rows: RowVM[]; f: ListFilter; set: (p: Partial<ListFilter>) => void; onOpen: (o: SaleOrder) => void; onPrint: () => void; onXls: () => void; refetch: () => void; fetching: boolean }
 
 export function OrdersListSkeleton() {
   return (
@@ -216,7 +219,12 @@ export default function OrdersList() {
   const q = useSalesData()
   const M = useListMaps(q.data?.at)
   const nav = useNavigate()
-  const [f, setF] = useState<ListFilter>(() => { try { return { ...emptyFilter, ...JSON.parse(sessionStorage.getItem('ig_sol_f') || '{}') } } catch { return emptyFilter } })
+  const loc = useLocation()
+  const [f, setF] = useState<ListFilter>(() => {
+    let b: ListFilter = emptyFilter; try { b = { ...emptyFilter, ...JSON.parse(sessionStorage.getItem('ig_sol_f') || '{}') } } catch { }
+    const st = (loc.state as { status?: string } | null)?.status // «الأوامر غير المقفولة» من قائمة خيارات الأمر
+    return st != null ? { ...emptyFilter, sk: b.sk, sd: b.sd, status: st } : b
+  })
   const set = (p: Partial<ListFilter>) => setF(x => { const n = { ...x, ...p }; try { sessionStorage.setItem('ig_sol_f', JSON.stringify(n)) } catch { } return n })
   const desktop = useDesktop()
   const [pr, setPr] = useState('')
@@ -231,7 +239,8 @@ export default function OrdersList() {
   const total = S.orders.filter(o => custDocOk(o.customer)).length
   const open = (o: SaleOrder) => nav('/orders/' + encodeURIComponent(o.id))
   const fl = () => { const p: string[] = []; if (f.status) p.push(STAT.find(s => s[0] === f.status)?.[1] || ''); if (f.from) p.push('من ' + dmy(f.from)); if (f.to) p.push('إلى ' + dmy(f.to)); if (f.cust) p.push(f.cust); if (f.rep) p.push(f.rep); if (f.q) p.push('بحث: ' + f.q); return p.join(' · ') }
-  const vp: VP = { rows, f, set, onOpen: open, onPrint: () => setPr(listPrintDoc(rows.map(r => r.o), M!, fl())), onXls: () => downloadXls(rows.map(r => r.o), M!), refetch: () => q.refetch(), fetching: q.isFetching }
+  let canNew = true; try { canNew = can('saleOrder', 'add') } catch { }
+  const vp: VP = { onNew: canNew ? () => nav('/orders/new', { state: { fresh: Date.now() } }) : undefined, rows, f, set, onOpen: open, onPrint: () => setPr(listPrintDoc(rows.map(r => r.o), M!, fl())), onXls: () => downloadXls(rows.map(r => r.o), M!), refetch: () => q.refetch(), fetching: q.isFetching }
   return (
     <>
       {desktop ? <DesktopView {...vp} M={M!} total={total} /> : <MobileView {...vp} />}

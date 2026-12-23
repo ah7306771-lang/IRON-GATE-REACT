@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0 — 2026-12-23 — Full sale order screen (save off on production)
+- Company picker on the login page, like the legacy app.
+- "+ أمر بيع جديد" in the list and in the order menu; new order opens with the next number.
+  Asks before clearing only when the screen has data (legacy soNew).
+- Full order screen on mobile (g2: steps, tabs, item sheet, payment terms, notes, dock) and desktop
+  (legacy page: deal cycle, data card, items table with column setup, pricing, charges, notes).
+- Same font (Readex Pro), colors, sizes and dialogs as the legacy app; desktop CSS generated from
+  the legacy page itself.
+- Deal cycle on the order screen follows the legacy rule: a new / unapproved order shows
+  "اعتماد" as the current step.
+- Save: off on production; opens on a TEST project (`VITE_SAVE=TEST`); in-memory in the demo build.
+- Not ported yet: credit box, stock panel, customer finance, OCR, column drag-resize,
+  deal-cycle popup, auto purchase order, delete / close / convert / cancel approval.
+
 ## 0.2.0 — 2026-12-22 — Legacy look (file 26), read-only
 - Same design as file 26 on mobile and desktop: Cairo font (the legacy TTF files), legacy navy/gold colors,
   cards, field boxes, sizes and SVG icons (no emoji).

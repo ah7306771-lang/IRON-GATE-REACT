@@ -4,13 +4,15 @@ The sales module of Iron Gate Supplies, rebuilt with Vite + React + TypeScript.
 It runs **next to** the legacy single-file app and uses the same Supabase project,
 the same tables, RPCs and permission rules. Nothing in the database was changed.
 
-**Phase 1 (this version) is read-only:** login, the sale orders list and the order view
-with the legacy print. It never inserts, updates or deletes anything.
+**Version 0.3:** login (company on the same page), the sale orders list, the full sale order screen
+(new order + edit, mobile and desktop, same look as the legacy app) and the legacy print.
+**Saving is off on production.** It opens only with `VITE_SAVE=TEST` and a Supabase URL that is not
+the production project (see below). The demo build (`VITE_DEMO=1`) saves in memory only.
 
 ## Stack
 Vite 5 · React 18 · TypeScript · Tailwind CSS · TanStack Query / Table / Virtual ·
 react-hook-form + zod · @supabase/supabase-js · react-router (hash, RTL) · vite-plugin-pwa ·
-font: Cairo (legacy TTF) (bundled, works offline).
+font: Readex Pro (like the legacy app) with Cairo as fallback, both bundled, work offline.
 
 ## Environment variables
 Copy `.env.example` to `.env` and fill:
@@ -19,6 +21,8 @@ Copy `.env.example` to `.env` and fill:
 |---|---|
 | `VITE_SUPABASE_URL` | Supabase project URL |
 | `VITE_SUPABASE_ANON_KEY` | the anon / publishable key (the same public key the legacy app uses) |
+| `VITE_SAVE` | `TEST` turns the save button on. Ignored (save stays off) if the URL is the production project. |
+| `VITE_DEMO` | `1` = QA build with in-memory fake data. Never for the real build. |
 
 Keys are read only from env; none are written in the code.
 **Right now `.env` points at the production project, read-only** (agreed for phase 1).
@@ -59,6 +63,17 @@ src/lib/legacy/             legacy rules ported 1:1 (permissions, units, calcula
 src/ui                      button, input, select, card, table, badge, states
 src/demo                    QA only (VITE_DEMO=1), never used by the real build
 ```
+
+## The sale order screen
+- `features/sales/orders/edit/OrderEdit.tsx` holds the draft and the actions; `Mob.tsx` is the legacy
+  mobile (g2) screen, `Desk.tsx` the legacy desktop page. Both use the legacy class names.
+- `lib/legacy/edit.ts` = the legacy soDraft rules (pick group/item/unit, prices, discounts, totals).
+  `lib/legacy/save.ts` = the legacy save (same rows, same `upsert` wrapper) behind the save gate.
+- Desktop CSS: `styles/legacy-so-desk.css` is generated from the legacy page's own CSS
+  (a CSSOM dump at 1366 px, rules scoped to `#content`), plus `legacy-so-desk-base.css`.
+  Mobile sizes: `legacy-g2-edit.css` + `legacy-g2-fix.css`.
+- Not ported yet (they show a message instead): credit box, stock panel, customer finance, OCR,
+  column drag-resize, deal-cycle popup, auto purchase order, delete / close / convert / cancel approval.
 
 ## How the numbers are kept equal to the legacy app
 The calculations (`solOrderValue`, collected/remaining, actual weight, approvals,
