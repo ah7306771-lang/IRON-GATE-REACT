@@ -49,3 +49,25 @@ export function PipeFull({ steps }: { steps: PipeStep[] }) {
     </ol>
   )
 }
+
+// gzPipeMini بشكل القديم بالظبط (دواير 17px وأيقونات القديم) — لعمود «الدورة» في قايمة الكمبيوتر
+const LP: Record<string, string> = {
+  q: '<rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4h6v3H9zM8 12h8M8 16h8"></path>',
+  o: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path>',
+  a: '<rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M8 12l3 3 5-6"></path>',
+  s: '<path d="M3 8l9-5 9 5v9l-9 5-9-5z"></path><path d="M3 8l9 5 9-5M12 13v9"></path>',
+  i: '<rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2M16 12v4"></path>',
+  c: '<rect x="3" y="7" width="18" height="10" rx="1"></rect><circle cx="12" cy="12" r="2.500"></circle>',
+}
+export function PipeLegacy({ steps }: { steps: PipeStep[] }) {
+  const cur = pipeCur(steps)
+  return (
+    <span className="gz-pipe-mini" aria-label="دورة الصفقة">
+      {steps.map((s, i) => (
+        <span key={s.k} className={'gz-pm ' + (s.blocked ? 'blocked' : s.done ? 'done' : i === cur ? 'current' : '')} title={s.t + (s.done ? ' ✓' : ' — لم تُنفَّذ بعد')}>
+          <svg className="ig-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: LP[s.k] || '' }} />
+        </span>
+      ))}
+    </span>
+  )
+}

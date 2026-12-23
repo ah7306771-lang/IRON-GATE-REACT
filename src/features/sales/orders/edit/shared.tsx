@@ -39,22 +39,24 @@ export function DateText({ value, onChange, className, disabled, id, label }: { 
 }
 
 /** رسالة تأكيد بنفس شكل askConfirm في القديم (نفس العنوان والأزرار والألوان) */
-export interface Ask { title?: string; text: string; ok?: string; cancel?: string; danger?: boolean; resolve: (v: boolean) => void }
+export interface Ask { title?: string; text: string; ok?: string; cancel?: string; danger?: boolean; single?: boolean; input?: boolean; def?: string; resolve: (v: boolean, txt?: string) => void }
 const DANGER_RE = /حذف|مسح|نهائي|إعادة تعيين|استبدال|سيلغي/
 export function ConfirmDlg({ a }: { a: Ask | null }) {
-  useEffect(() => { if (!a) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); a.resolve(false) } }; document.addEventListener('keydown', k, true); return () => document.removeEventListener('keydown', k, true) }, [a])
+  const [txt, setTxt] = useState('')
+  useEffect(() => { setTxt(a && a.def || '') }, [a])
+  useEffect(() => { if (!a) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); a.resolve(!!a.single) } }; document.addEventListener('keydown', k, true); return () => document.removeEventListener('keydown', k, true) }, [a])
   if (!a) return null
   const danger = a.danger ?? DANGER_RE.test(a.text)
-  const title = a.title || (danger ? 'تأكيد — إجراء لا يمكن التراجع عنه' : 'تأكيد')
-  const ok = a.ok || (/حذف/.test(a.text) ? 'حذف' : 'تأكيد')
+  const title = a.title || (a.input ? 'إدخال' : a.single ? 'تنبيه' : danger ? 'تأكيد — إجراء لا يمكن التراجع عنه' : 'تأكيد')
+  const ok = a.ok || (a.input ? 'موافق' : a.single ? 'حسنًا' : /حذف/.test(a.text) ? 'حذف' : 'تأكيد')
   return (
     <div className="ig-dlg-bg" dir="rtl">
-      <div className={'ig-dlg' + (danger ? ' dz' : '')} role="alertdialog" aria-modal="true" aria-label={title}>
+      <div className={'ig-dlg' + (danger ? ' dz' : '')} role={danger ? 'alertdialog' : 'dialog'} aria-modal="true" aria-label={title}>
         <div className="ig-dlg-h">{title}</div>
-        <div className="ig-dlg-b">{a.text}</div>
+        <div className="ig-dlg-b">{a.text}{a.input && <input className="ig-dlg-in" type="text" autoFocus value={txt} onChange={e => setTxt(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); a.resolve(true, txt) } }} />}</div>
         <div className="ig-dlg-f">
-          <button type="button" className={'btn ' + (danger ? 'igx-br' : 'igx-bg')} onClick={() => a.resolve(true)} autoFocus>{ok}</button>
-          <button type="button" className="btn ghost igx-bn" onClick={() => a.resolve(false)}>{a.cancel || 'إلغاء'}</button>
+          <button type="button" className={'btn ' + (danger ? 'igx-br' : 'igx-bg')} onClick={() => a.resolve(true, txt)} autoFocus={!a.input}>{ok}</button>
+          {!a.single && <button type="button" className="btn ghost igx-bn" onClick={() => a.resolve(false)}>{a.cancel || 'إلغاء'}</button>}
         </div>
       </div>
     </div>

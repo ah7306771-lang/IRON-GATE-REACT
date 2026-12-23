@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1 — 2026-12-23 — Orders list: cycle, open and print / close columns
+- Desktop orders list gets the three legacy columns: «الدورة» (legacy deal-cycle circles and icons),
+  «🔗 فتح في أمر البيع» (gold underlined link), and «طباعة / إقفال» (navy print button on every row,
+  close button on open orders only). Sizes and colors taken from the legacy page.
+- Print opens the sale order print for that row (same as legacy so19Print / soSaleView).
+- Close follows legacy soCloseFromList: confirm (with the remaining-quantity warning), optional reason,
+  then updates closed / closed_at / close_reason / updated_at. Off on production like every other save:
+  it shows the "save off" message. Works in demo and on a TEST project.
+- "مقفول" status chip is amber, like legacy.
+
 ## 0.3.0 — 2026-12-23 — Full sale order screen (save off on production)
 - Company picker on the login page, like the legacy app.
 - "+ أمر بيع جديد" in the list and in the order menu; new order opens with the next number.

@@ -37,3 +37,21 @@ function applyLocal(p: SavePlan) {
   if (p.counter) S.soNextNum = p.counter
   if (p.terms) S.orderTerms[p.terms.key] = p.terms.value
 }
+
+/** persistSaleOrderClosure في القديم: يتأكد إن الأمر موجود، يحدّث closed/closed_at/close_reason/updated_at، ويعتمد على رد قاعدة البيانات بس */
+export async function closeOrder(id: string, reason: string): Promise<string> {
+  if (!saveOpen) return SAVE_OFF_MSG
+  const so = S.orders.find(x => String(x.id) === String(id))
+  if (!so) return 'الأمر غير موجود'
+  const stamp = new Date().toISOString()
+  if (isDemo) { so.closed = true; so.closedAt = stamp; so.closeReason = reason; return '' }
+  const c = sb()
+  const f = await c.from('sale_orders').select('id').eq('id', String(id)).maybeSingle(); if (f.error) return closeMsg(f.error)
+  if (!f.data) return 'أمر البيع غير موجود في جدول sale_orders. لم يتم تسجيل الإقفال.'
+  const r = await c.from('sale_orders').update({ closed: true, closed_at: stamp, close_reason: String(reason || ''), updated_at: stamp }).eq('id', String(id)).select('id,closed,closed_at,close_reason').maybeSingle()
+  if (r.error) return closeMsg(r.error)
+  if (!r.data) return 'قاعدة البيانات لم تؤكد تحديث حالة أمر البيع؛ لم يتم اعتبار العملية ناجحة.'
+  so.closed = !!(r.data as any).closed; so.closedAt = (r.data as any).closed_at || null; so.closeReason = (r.data as any).close_reason || ''
+  return ''
+}
+function closeMsg(e: any) { return String((e && e.message) || e || 'خطأ') }

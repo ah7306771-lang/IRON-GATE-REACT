@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { can } from '../../../../lib/legacy/perm'
 import { useWindowVirtualizer } from '@tanstack/react-virtual'
@@ -10,7 +10,10 @@ import { fmt, parseDmy, dmy } from '../../../../lib/format'
 import { useDesktop } from '../../../../lib/useMedia'
 import { useListMaps, useSalesData } from '../hooks'
 import { APPR_L, apprCells, ListFilter, ListMaps, emptyFilter, filterRows, lineCount, lineQty, nextSort, partyWithCode, pipeSteps, solCanValue, solDmy, solOrderValue, listPrintDoc, downloadXls } from '../model'
-import { PipeMini } from '../components/Status'
+import { PipeLegacy } from '../components/Status'
+import { Ask, ConfirmDlg, Toast } from '../edit/shared'
+import { saveOpen, SAVE_OFF_MSG, closeOrder } from '../../../../lib/legacy/save'
+import { soComputeRemaining, soHasRemaining } from '../../../../lib/legacy/calc'
 import { PrintOverlay } from '../components/PrintOverlay'
 import { ErrorState, Skeleton } from '../../../../ui'
 import { IExt, IFilter, IPrint, ISearch, IRefresh, IDown } from '../../../../ui/icons'
@@ -115,9 +118,15 @@ function ApprOne({ o, which }: { o: SaleOrder; which: 'sales' | 'acct' }) {
   const c = apprCells(o); const v = c ? c[which] : ''
   return v ? <span className={'dk-chip' + (v === 'approved' ? '' : v === 'rejected' ? ' b' : ' w')}>{APPR_L[v] || v}</span> : <span style={{ color: '#9aa3b2' }}>—</span>
 }
-function StChip({ o }: { o: SaleOrder }) { return <span className={'dk-chip' + (o.closed ? ' n' : '')}>{o.closed ? 'مقفول' : 'مفتوح'}</span> }
+function StChip({ o }: { o: SaleOrder }) { return <span className={'dk-chip' + (o.closed ? ' w' : '')}>{o.closed ? 'مقفول' : 'مفتوح'}</span> }
 
-function DesktopTable({ rows, M, f, set, onOpen }: { rows: RowVM[]; M: ListMaps; f: ListFilter; set: (p: Partial<ListFilter>) => void; onOpen: (o: SaleOrder) => void }) {
+const LNK = '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"></path>'
+const PRT = '<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"></path><rect x="7" y="14" width="10" height="7"></rect>'
+const LCK = '<rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path>'
+const LIc = ({ p }: { p: string }) => <svg className="ig-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: p }} />
+interface RowActs { onPrint1?: (o: SaleOrder) => void; onClose1: (o: SaleOrder) => void; busy: string }
+
+function DesktopTable({ rows, M, f, set, onOpen, acts }: { rows: RowVM[]; M: ListMaps; f: ListFilter; set: (p: Partial<ListFilter>) => void; onOpen: (o: SaleOrder) => void; acts: RowActs }) {
   const cv = solCanValue()
   const cols = useMemo<ColumnDef<RowVM>[]>(() => {
     const c: ColumnDef<RowVM>[] = [
@@ -139,10 +148,16 @@ function DesktopTable({ rows, M, f, set, onOpen }: { rows: RowVM[]; M: ListMaps;
       { id: 'apprS', header: 'اعتماد المبيعات', enableSorting: false, cell: ({ row }) => <ApprOne o={row.original.o} which="sales" /> },
       { id: 'apprA', header: 'اعتماد الحسابات', enableSorting: false, cell: ({ row }) => <ApprOne o={row.original.o} which="acct" /> },
       { id: 'st', header: 'الحالة', cell: ({ row }) => <StChip o={row.original.o} /> },
-      { id: 'pipe', header: 'دورة الصفقة', enableSorting: false, cell: ({ row }) => <PipeMini sm steps={pipeSteps(row.original.o, M, true)} /> },
+      { id: 'pipe', header: 'الدورة', enableSorting: false, cell: ({ row }) => <PipeLegacy steps={pipeSteps(row.original.o, M, true)} /> },
+      { id: 'open', header: '', enableSorting: false, cell: ({ row }) => <a href="#" className="sol-link" title="افتح الأمر في شاشة أمر البيع" onClick={e => { e.preventDefault(); e.stopPropagation(); onOpen(row.original.o) }}><LIc p={LNK} /> فتح في أمر البيع</a> },
+      { id: 'acts', header: 'طباعة / إقفال', enableSorting: false, cell: ({ row }) => { const o = row.original.o; return (
+        <span className="so19-acts">
+          {acts.onPrint1 && <button type="button" className="so19-pr" title="طباعة أمر البيع" onClick={e => { e.stopPropagation(); acts.onPrint1!(o) }}><LIc p={PRT} /> طباعة</button>}
+          {!o.closed && <button type="button" className="so19-cl" title="إقفال الأمر بدون فتحه" disabled={acts.busy === String(o.id)} onClick={e => { e.stopPropagation(); acts.onClose1(o) }}><LIc p={LCK} /> إقفال</button>}
+        </span>) } },
     )
     return c
-  }, [cv, M])
+  }, [cv, M, acts, onOpen])
   const table = useReactTable({ data: rows, columns: cols, getCoreRowModel: getCoreRowModel(), manualSorting: true })
   const parent = useRef<HTMLDivElement>(null)
   const v = useWindowVirtualizer({ count: rows.length, estimateSize: () => 45, overscan: 12, scrollMargin: parent.current?.offsetTop ?? 0 })
@@ -171,13 +186,13 @@ function DesktopTable({ rows, M, f, set, onOpen }: { rows: RowVM[]; M: ListMaps;
           <td colSpan={6}>الإجمالي</td>
           <td className="num m">{fmt(tot.q)}</td><td className="num m">{fmt(tot.w, 3)}</td>
           {cv && <><td className="num m">{fmt(tot.v)}</td><td className="num m">{fmt(tot.p)}</td><td className="num m">{fmt(Math.max(0, tot.v - tot.p))}</td></>}
-          <td colSpan={4} />
+          <td colSpan={6} />
         </tr></tfoot>
       </table>
     </div>
   )
 }
-function DesktopView({ rows, total, M, f, set, onOpen, onPrint, onXls, refetch, fetching, onNew }: VP & { M: ListMaps; total: number }) {
+function DesktopView({ rows, total, M, f, set, onOpen, onPrint, onXls, refetch, fetching, onNew, acts }: VP & { M: ListMaps; total: number; acts: RowActs }) {
   return (
     <div>
       <Kpis />
@@ -198,7 +213,7 @@ function DesktopView({ rows, total, M, f, set, onOpen, onPrint, onXls, refetch, 
         <DateInput className="d" key={'t' + f.to} label="إلى تاريخ" value={f.to} onChange={v => set({ to: v })} />
         <button type="button" className="ig-btn-navy" onClick={() => set({ ...emptyFilter, sk: f.sk, sd: f.sd })}>مسح الكل</button>
       </div>
-      {rows.length === 0 ? <div className="ig-empty" style={{ marginTop: 12 }}>{total ? 'مفيش أوامر بيع بالفلتر ده' : 'لسه مفيش أوامر بيع'}</div> : <DesktopTable rows={rows} M={M} f={f} set={set} onOpen={onOpen} />}
+      {rows.length === 0 ? <div className="ig-empty" style={{ marginTop: 12 }}>{total ? 'مفيش أوامر بيع بالفلتر ده' : 'لسه مفيش أوامر بيع'}</div> : <DesktopTable rows={rows} M={M} f={f} set={set} onOpen={onOpen} acts={acts} />}
       <div className="dk-show">عرض {rows.length} من {total}</div>
     </div>
   )
@@ -227,12 +242,36 @@ export default function OrdersList() {
   })
   const set = (p: Partial<ListFilter>) => setF(x => { const n = { ...x, ...p }; try { sessionStorage.setItem('ig_sol_f', JSON.stringify(n)) } catch { } return n })
   const desktop = useDesktop()
-  const [pr, setPr] = useState('')
+  const [pr, setPr] = useState<{ html: string; title: string } | null>(null)
+  const [tick, setTick] = useState(0)
+  const [busy, setBusy] = useState('')
+  const [ask, setAsk] = useState<Ask | null>(null)
+  const [toast, setToastS] = useState<{ m: string; k: 'ok' | 'err' } | null>(null)
+  const tt = useRef(0)
+  const toastF = useCallback((m: string, k: 'ok' | 'err' = 'ok') => { setToastS({ m, k }); window.clearTimeout(tt.current); tt.current = window.setTimeout(() => setToastS(null), 3200) }, [])
+  const askF = (text: string, o: Partial<Ask> = {}) => new Promise<{ ok: boolean; txt: string }>(res => setAsk({ ...o, text, resolve: (v: boolean, txt?: string) => { setAsk(null); res({ ok: v, txt: txt || '' }) } }))
+  // soCloseFromList في القديم: تأكيد (مع تنبيه الكمية المتبقية) ← سبب الإقفال ← تحديث قاعدة البيانات. مقفول على الإنتاج زي باقي الحفظ.
+  const closeOne = async (o: SaleOrder) => {
+    if (!saveOpen) { await askF(SAVE_OFF_MSG, { single: true, title: 'الإقفال مقفول في النسخة دي' }); return }
+    let rem = false; try { rem = soHasRemaining(soComputeRemaining(o)) } catch { }
+    const m = `إقفال أمر البيع ${o.orderNo}؟` + (rem ? `\n\nتنبيه: ${o.orderNo} فيها كمية متبقية لم تُورَّد، وإقفالها يمنع استدعاءها في بوالص جديدة.` : '\n\nلن تظهر في استدعاء البوالص الجديدة.')
+    if (!(await askF(m)).ok) return
+    const r = await askF('سبب الإقفال (اختياري):', { input: true })
+    const reason = r.ok ? r.txt : ''
+    setBusy(String(o.id)); const err = await closeOrder(String(o.id), reason); setBusy('')
+    if (err) toastF('تعذر إقفال: ' + o.orderNo + ': ' + err, 'err'); else toastF('تم إقفال 1 أمر بيع وتأكيده في قاعدة البيانات', 'ok')
+    setTick(t => t + 1)
+  }
+  const printOne = async (o: SaleOrder) => {
+    const { soSaleHtml, printDoc, soSaleValidate } = await import('../print')
+    const err = soSaleValidate(o, true); if (err) { toastF(err, 'err'); return }
+    setPr({ html: printDoc('sale', soSaleHtml(o, o, true), 'أمر بيع ' + o.orderNo), title: 'أمر بيع رقم ' + o.orderNo })
+  }
   const rows = useMemo<RowVM[]>(() => {
     if (!M) return []
     const cv = solCanValue()
     return filterRows(f, M).map(o => ({ o, items: lineCount(o), qty: lineQty(o), aw: M.aw.get(String(o.id)) || { posted: 0, open: 0 }, val: cv ? solOrderValue(o) : 0, paid: M.paid.get(String(o.id)) || 0 }))
-  }, [f, M])
+  }, [f, M, tick])
 
   if (q.isPending) return <OrdersListSkeleton />
   if (q.isError) return q.error instanceof NoAccessError ? <div className="ig-empty" style={{ margin: 12 }}>{q.error.message}</div> : <div style={{ padding: 12 }}><ErrorState error={q.error} onRetry={() => q.refetch()} /></div>
@@ -240,11 +279,14 @@ export default function OrdersList() {
   const open = (o: SaleOrder) => nav('/orders/' + encodeURIComponent(o.id))
   const fl = () => { const p: string[] = []; if (f.status) p.push(STAT.find(s => s[0] === f.status)?.[1] || ''); if (f.from) p.push('من ' + dmy(f.from)); if (f.to) p.push('إلى ' + dmy(f.to)); if (f.cust) p.push(f.cust); if (f.rep) p.push(f.rep); if (f.q) p.push('بحث: ' + f.q); return p.join(' · ') }
   let canNew = true; try { canNew = can('saleOrder', 'add') } catch { }
-  const vp: VP = { onNew: canNew ? () => nav('/orders/new', { state: { fresh: Date.now() } }) : undefined, rows, f, set, onOpen: open, onPrint: () => setPr(listPrintDoc(rows.map(r => r.o), M!, fl())), onXls: () => downloadXls(rows.map(r => r.o), M!), refetch: () => q.refetch(), fetching: q.isFetching }
+  let canPrint = true; try { canPrint = can('saleOrder', 'print') } catch { }
+  const vp: VP = { onNew: canNew ? () => nav('/orders/new', { state: { fresh: Date.now() } }) : undefined, rows, f, set, onOpen: open, onPrint: () => setPr({ html: listPrintDoc(rows.map(r => r.o), M!, fl()), title: 'قايمة أوامر البيع' }), onXls: () => downloadXls(rows.map(r => r.o), M!), refetch: () => q.refetch(), fetching: q.isFetching }
   return (
     <>
-      {desktop ? <DesktopView {...vp} M={M!} total={total} /> : <MobileView {...vp} />}
-      {pr && <PrintOverlay html={pr} title="قايمة أوامر البيع" onClose={() => setPr('')} />}
+      {desktop ? <DesktopView {...vp} M={M!} total={total} acts={{ onPrint1: canPrint ? printOne : undefined, onClose1: closeOne, busy }} /> : <MobileView {...vp} />}
+      {pr && <PrintOverlay html={pr.html} title={pr.title} onClose={() => setPr(null)} />}
+      <ConfirmDlg a={ask} />
+      <Toast t={toast} />
     </>
   )
 }

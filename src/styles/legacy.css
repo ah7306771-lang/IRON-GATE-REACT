@@ -193,3 +193,20 @@ body{background:#f3f4f6;font-weight:500}
 .pv-ib{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#dbe4f2;background:none;border:0;cursor:pointer}
 .pv-t{flex:1;min-width:0;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pv-go{height:42px;padding:0 16px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#f0c44c,#d9a514);color:#0b1e38;font:inherit;font-size:15px;font-weight:900}
+
+/* قايمة أوامر البيع: أعمدة الدورة / فتح / طباعة-إقفال — نفس قيم القديم المحسوبة */
+.dk-tbl .gz-pipe-mini{display:inline-flex;align-items:center;gap:3px;direction:ltr;vertical-align:middle;font-size:12.5px}
+.dk-tbl .gz-pm{width:17px;height:17px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;line-height:1;background:#eef2f8;color:#9aa8bd;border:1px solid #dde5f0;font-weight:900;box-sizing:border-box}
+.dk-tbl .gz-pm.done{background:#0f7a4d;color:#fff;border-color:#0f7a4d}
+.dk-tbl .gz-pm.current{background:#fff3cd;color:#8a5a00;border-color:#e6c36b}
+.dk-tbl .gz-pm.blocked{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+.dk-tbl .ig-ic{display:inline-block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:1.15em;height:1.15em;vertical-align:-.2em}
+.dk-tbl .sol-link{white-space:nowrap;font-size:12px;font-weight:800;color:#8e680b;text-decoration:underline;text-underline-offset:3px;line-height:16.2px;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+.dk-tbl .sol-link:hover{color:#6b4e06}
+.dk-tbl .so19-acts{white-space:nowrap}
+.dk-tbl .so19-acts .so19-pr{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px;border-radius:8px;border:1px solid #0f2545;background:#0f2545;color:#fff;font-size:12.5px;font-weight:800;line-height:17.5px;font-family:inherit;cursor:pointer;vertical-align:middle}
+.dk-tbl .so19-acts .so19-cl{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:6px;border:1px solid #0f2a52;background:#0f2a52;color:#fff;font-size:11px;font-weight:800;line-height:15.4px;font-family:inherit;cursor:pointer;margin-inline-start:6px;vertical-align:middle}
+.dk-tbl .so19-acts button:hover{filter:brightness(1.18)}
+.dk-tbl .so19-acts button:disabled{opacity:.6;cursor:wait}
+.ig-dlg-in{display:block;width:100%;margin-top:12px;padding:10px 12px;border:1px solid #d6dde8;border-radius:8px;font-size:15px;background:#fff;font-family:inherit;box-sizing:border-box}
+.ig-dlg-in:focus{outline:2px solid #f0c14b;outline-offset:1px}
