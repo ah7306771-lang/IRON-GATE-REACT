@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0 — 2026-12-23 — Foundation rebuilt like the legacy app
+- Login screen rebuilt from the legacy #login markup and CSS: date bar, banner, logo frame, fields with icons,
+  Caps Lock hint, company picker, remember-me (same as legacy saveLogin, device only), forgot-password
+  WhatsApp dialog, «BY Ahmed Hamdy». Button colors and mobile font follow what legacy shows at each width.
+  The consolidated «كل الشركات» view stays in the legacy app.
+- App shell copied from legacy: top bar, header menus, footer, sidebar with the same groups and order,
+  favorites and «الأخيرة» (kept on the device only, one entry per screen), apps page, dashboard KPIs.
+- Legacy runtime mobile passes ported (igmx engine, fix55, top-bar name fit) so phone layouts match.
+- Back button in the top bar now shows after hash navigation.
+- Desktop sale order screen sits inside the shell again without being hidden by shell rules.
+- Screens not ported yet show a page that opens them in the legacy app.
+
 ## 0.4.0 — 2026-12-23 — Save and close on the real database
 - Saving a sale order and closing orders now write to the production project (Ahmed's decision).
 - Writes copy legacy file 26 exactly so the old app reads the orders:
