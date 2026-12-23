@@ -90,3 +90,8 @@
   .lg-brand img{width:95px;height:95px}
   .lg-brand .t2{letter-spacing:8px;font-weight:400}
 }
+@media (min-width:1024px){
+  .lg-banner{background:linear-gradient(0deg,#08142f 0,#08142f 7.5%,rgba(8,20,47,0) 15%),linear-gradient(180deg,rgba(7,18,43,.10),rgba(7,18,43,.40)),url(../assets/banner.webp) 0% 50%/cover no-repeat,#07122b}
+  .lg-side{padding:0 10px}
+  .lg-box{width:100%;max-width:440px;margin-top:30px;box-shadow:0 0 0 6px #fbf4e3,0 0 0 7px #d3ad4c,0 28px 60px rgba(150,108,18,.2)}
+}
