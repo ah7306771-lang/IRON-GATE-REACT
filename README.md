@@ -40,14 +40,16 @@ npm run build      # output in dist/
 npm run preview    # serve dist/ locally
 ```
 
-## Deploy under `/app` on the same domain
+## Deploy (GitHub Pages, repo IRON-GATE-REACT)
 The build uses relative paths (`base: './'`) and hash routes (`#/orders/…`),
-so `dist/` works from any sub-folder with no server rules.
+so `dist/` works from any folder with no server rules.
 
 1. `npm run build` with the right `.env`.
-2. Copy everything inside `dist/` into an `app/` folder at the root of the site
-   (for GitHub Pages: the `app/` folder of the Pages branch). Do not touch the legacy `index.html`.
-3. Open `https://<your-domain>/app/`.
+2. Put everything inside `dist/` (plus an empty `.nojekyll`) on the `gh-pages` branch, replacing what is there.
+   Pages is set to serve `gh-pages` from `/ (root)`.
+3. Open `https://ah7306771-lang.github.io/IRON-GATE-REACT/`.
+
+The legacy app lives in its own repo (IRON-GATE) and is not touched by this one.
 
 The legacy app keeps its login per browser tab (sessionStorage), so the new app asks for the
 same user number and password once per tab. Users, permissions and company choice are the same.

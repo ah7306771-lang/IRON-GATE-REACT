@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 — 2026-12-23 — Own repo
+- Moved to its own repo IRON-GATE-REACT, served by GitHub Pages from the gh-pages branch.
+- Removed the copy under app/ in the legacy IRON-GATE repo.
+
 ## 0.3.1 — 2026-12-23 — Orders list: cycle, open and print / close columns
 - Desktop orders list gets the three legacy columns: «الدورة» (legacy deal-cycle circles and icons),
   «🔗 فتح في أمر البيع» (gold underlined link), and «طباعة / إقفال» (navy print button on every row,
