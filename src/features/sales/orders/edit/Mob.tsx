@@ -67,7 +67,8 @@ export default function Mob(p: EdProps) {
   const itBody = useRef<HTMLDivElement>(null)
   const tabsRef = useRef<HTMLDivElement>(null)
   useEffect(() => { if (!dtFocus.current) setDt(solDmy(d.date)) }, [d.date])
-  useEffect(() => { document.documentElement.classList.add('igmx'); return () => document.documentElement.classList.remove('igmx') }, [])
+  // على الموبايل الهيكل نفسه محتاج igmx بعد ما نخرج من الأمر (زي القديم)، فمنشيلهاش غير على الشاشات الكبيرة
+  useEffect(() => { document.documentElement.classList.add('igmx'); return () => { if (window.innerWidth >= 820) document.documentElement.classList.remove('igmx') } }, [])
 
   const L = useMemo(() => lists(d), [d])
   const pa = soPricingAllowed(), priced = pa && soPricingOn(d)

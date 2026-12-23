@@ -1,3 +1,5 @@
+// القديم بيحوّل الإيموجي لأيقونات SVG (igEmojiSweep)، نفس الخريطة هنا
+import { igIco } from '../../features/dashboard/legacy/icons'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { APPS, GROUPS, NavGroup, NavItem, SVG, itemIsCurrent, pageOf, pathFor, appOf } from './nav'
@@ -87,7 +89,7 @@ export function Sidebar({ onToggle, onClose, collapsed }: { onToggle: () => void
       <div className="ng-wrap" data-gid={g.id} data-app={g.app} key={g.id}>
         <button className={`navgroup ${isCur ? 'active' : ''} ${exp ? 'open' : ''}`} aria-current={g.single && isCur ? 'page' : undefined} aria-expanded={g.single ? undefined : exp} aria-controls={g.single ? undefined : 'sub-' + g.id} onClick={() => toggleGroup(g)} title={g.label} aria-label={g.label}>
           <span className="ng-drag" aria-hidden="true" title="اسحب">⋮⋮</span>
-          <Html className="ng-icon" aria-hidden="true" h={g.ico} />
+          <Html className="ng-icon" aria-hidden="true" h={igIco(g.ico)} />
           <span className="ng-label">{g.label}</span>
           {!exp && (late || chq || acc) ? <span className={`nb ${late ? 'late' : chq ? 'chq' : 'acct'}`}>{fmtN(late + chq + acc)}</span> : null}
           {!g.single && <span className="ng-chev">{exp ? '▾' : '◂'}</span>}
@@ -99,7 +101,7 @@ export function Sidebar({ onToggle, onClose, collapsed }: { onToggle: () => void
               const on = itemIsCurrent(it, pg), c = it.badge ? (B as any)[it.badge] || 0 : 0
               return (
                 <button key={i} className={`navbtn ${inSep ? 'navbtn-sub ' : ''}${on ? 'active' : ''}`} aria-current={on ? 'page' : undefined} onClick={() => go(pathFor(it))}>
-                  <Html className="ic" aria-hidden="true" h={it.ico || ''} />
+                  <Html className="ic" aria-hidden="true" h={igIco(it.ico || '')} />
                   <span className="nl" title={it.label}>{it.label}</span>
                   {c ? <span className={`nb ${it.badge}`} title={BTITLE[it.badge!] || ''}>{fmtN(c)}</span> : null}
                 </button>
@@ -161,7 +163,7 @@ function AppSection({ a, B, expanded, closed, curGroup, toggleApp, toggleGroup, 
   return (
     <section className={`ns-app ${solo ? 'ns-solo' : 'ns-multi'} ${open ? 'open' : 'closed'} ${isCur ? 'cur' : ''}`} data-app={a.id}>
       <button type="button" className="ns-head" onClick={() => (solo ? toggleGroup(g0) : toggleApp(a.id))} aria-expanded={open} title={a.label}>
-        <Html className="ns-ai" aria-hidden="true" h={a.ico} />
+        <Html className="ns-ai" aria-hidden="true" h={igIco(a.ico)} />
         <span className="ns-al">{a.label}</span>
         {!solo && <span className="ns-cnt" title="عدد الأنظمة">{list.length}</span>}
         {cnt && (isClosed || solo) ? <span className="nb ns-nb">{fmtN(cnt)}</span> : null}
