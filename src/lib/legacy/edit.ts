@@ -83,6 +83,7 @@ export interface SavePlan {
   heads: any[]; items: any[]
   terms: { key: string; value: any } | null
   counter: number | null
+  notify?: boolean
   isNew: boolean
 }
 /** soSave لحد ما يجهّز الكتابة: نفس التحقق والترتيب، ويرجع بالظبط اللي هيتكتب */
@@ -111,21 +112,41 @@ export function buildSave(d0: D, loadedId: string | null): { err: string } | { e
   if (!rec.terms) { const tf = termsFromOrder(rec.orderNo); if (!termsBlank(tf) && tf.cashPct !== '') rec.terms = { cashPct: +tf.cashPct, installments: parseInt(tf.installments, 10) || 0, periodDays: +tf.periodDays || 0 } }
   rec.savedAt = new Date().toISOString()
   // soApprOnSave
+  let notify = false
   if (soApprCfg().enabled) {
     const u = S.user, old = loadedId ? S.orders.find(x => x.id === loadedId) : null, base = old && old.appr
     const ent = (act: string, note: string) => ({ act, by: u ? u.no : '', name: u ? u.name : '', at: new Date().toISOString(), note })
-    if (!base) { delete rec.acct; rec.appr = { status: 'pending', level: 0, log: [ent('submit', old ? 'تعديل أمر قديم — أُرسل للاعتماد' : 'إنشاء — أُرسل للاعتماد')] } }
+    if (!base) { notify = true; delete rec.acct; rec.appr = { status: 'pending', level: 0, log: [ent('submit', old ? 'تعديل أمر قديم — أُرسل للاعتماد' : 'إنشاء — أُرسل للاعتماد')] } }
     else {
       rec.appr = clone(base)
-      if (base.status !== 'pending' || base.level > 0) { delete rec.acct; rec.appr.status = 'pending'; rec.appr.level = 0; rec.appr.log.push(ent('reset', base.status === 'approved' ? 'تعديل بعد الاعتماد — أُعيد للاعتماد' : 'أُعيد للاعتماد بعد التعديل')) }
+      if (base.status !== 'pending' || base.level > 0) { notify = true; delete rec.acct; rec.appr.status = 'pending'; rec.appr.level = 0; rec.appr.log.push(ent('reset', base.status === 'approved' ? 'تعديل بعد الاعتماد — أُعيد للاعتماد' : 'أُعيد للاعتماد بعد التعديل')) }
     }
     if (rec.appr && rec.appr.status !== 'approved') delete rec.acct
   }
   if (!rec.createdBy && S.user) rec.createdBy = String(S.user.no)
+  // soSave في القديم: لو الاعتماد مش مفعّل (أو الأمر معتمد) يبدأ التتبع تلقائيًا (igTrackAutoAdvanceOnApproval)
+  if (!soApprCfg().enabled || (rec.appr && rec.appr.status === 'approved')) trackAutoAdvance(rec)
   const isNew = !loadedId
   if (!isNew) rec.id = loadedId as string
   const { row, items } = packSO(rec)
   const n = parseInt(rec.orderNo, 10)
   const counter = isNew && Number.isFinite(n) && n >= (S.soNextNum || 1) ? n + 1 : null
-  return { err: '', plan: { rec, heads: [row], items, terms, counter, isNew } }
+  return { err: '', plan: { rec, heads: [row], items, terms, counter, isNew, notify } }
+}
+
+/** igTrackAutoAdvanceOnApproval في القديم */
+function trackAutoAdvance(order: any) {
+  const t = order.tracking && typeof order.tracking === 'object' ? order.tracking : (order.tracking = { stage: -1, history: [], attachments: [], vehicle: {}, shipmentInfo: {}, token: '' })
+  if (!Array.isArray(t.history)) t.history = []
+  if (!Array.isArray(t.attachments)) t.attachments = Array.isArray(t.documents) ? t.documents : []
+  if (!t.vehicle || typeof t.vehicle !== 'object') t.vehicle = {}
+  if (!t.shipmentInfo || typeof t.shipmentInfo !== 'object') t.shipmentInfo = {}
+  if (!t.vehicle.phone) t.vehicle.phone = t.vehicle.driverPhone || t.vehicle.mobile || t.driverPhone || ''
+  if (!Number.isInteger(t.stage)) t.stage = -1
+  const cur = Number.isFinite(+t.stage) ? +t.stage : -1
+  if (cur >= 1) return
+  const now = new Date().toISOString(), u = S.user, by = (u && u.no) || null, nm = (u && u.name) || ''
+  if (cur < 0) t.history.push({ stage: 0, at: now, by, name: nm, note: 'بدء التتبع تلقائيًا بعد اعتماد أمر البيع', auto: true })
+  t.history.push({ stage: 1, at: now, by, name: nm, note: 'جاري تجهيز الطلب تلقائيًا بعد الاعتماد', auto: true })
+  t.stage = 1
 }

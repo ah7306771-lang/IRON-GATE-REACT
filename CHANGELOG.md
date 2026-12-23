@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 — 2026-12-23 — Save and close on the real database
+- Saving a sale order and closing orders now write to the production project (Ahmed's decision).
+- Writes copy legacy file 26 exactly so the old app reads the orders:
+  head via igSoWriteHeads (update by id, upsert on id if no row came back), items upserted on
+  (sale_order_id, line_no) then lines above the item count deleted, terms in sale_order_terms by order_no
+  with updated_at, soNextNum in app_counters.
+- After a save, like legacy soSave: draft purchase order generated or updated (igAutoPoFromSale, uses the
+  existing ig_purchase_next_number RPC), approval alert in alert_events when the order goes to approval,
+  and tracking auto-start when approvals are off.
+- Not ported yet: mobile push notifications and the rep copy onto linked policies (igRepCascade).
+
 ## 0.3.2 — 2026-12-23 — Own repo
 - Moved to its own repo IRON-GATE-REACT, served by GitHub Pages from the gh-pages branch.
 - Removed the copy under app/ in the legacy IRON-GATE repo.

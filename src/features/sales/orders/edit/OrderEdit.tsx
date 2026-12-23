@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { S, SaleOrder } from '../../../../lib/legacy/store'
 import { can, custDocOk } from '../../../../lib/legacy/perm'
 import { soDefault, draftDirty, buildSave, apprLocked } from '../../../../lib/legacy/edit'
-import { runSave, saveOpen, SAVE_OFF_MSG } from '../../../../lib/legacy/save'
+import { runSave, saveOpen, SAVE_OFF_MSG, autoPoFromSale, apprNotify } from '../../../../lib/legacy/save'
 import { clone, soPriceNum } from '../../../../lib/format'
 import { useListMaps, useSalesData } from '../hooks'
 import { pipeSteps } from '../model'
@@ -83,6 +83,9 @@ export default function OrderEdit() {
     setBusy(true); const e = await runSave(plan); setBusy(false)
     if (e) { setMsg({ t: e, err: true }); toastF(e, 'err'); return }
     setMsg({ t: 'تم حفظ أمر البيع رقم ' + plan.rec.orderNo, err: false }); toastF('تم الحفظ')
+    // زي soSave في القديم بعد الحفظ: أمر شراء مسودة مرتبط + تنبيه الاعتماد
+    autoPoFromSale(plan.rec).then(r => { if (r && r.ok) toastF((r.created ? 'تم توليد أمر شراء مسودة رقم ' : 'تم تحديث أمر الشراء المرتبط رقم ') + r.docNo) })
+    if (plan.notify) apprNotify(plan.rec)
     setRev(v => v + 1)
     if (plan.isNew) nav('/orders/' + encodeURIComponent(plan.rec.id), { replace: true })
     else setD(clone(plan.rec))
