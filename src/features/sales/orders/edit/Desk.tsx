@@ -64,7 +64,7 @@ export default function Desk(p: EdProps) {
   )
 
   return (
-    <div className="so-dk-root" id="app" dir="rtl">
+    <div className="so-dk-root" id="app" dir="rtl" style={{ display: 'block', height: 'auto', overflow: 'visible' }}>
       <div className={'content igs-so' + (ro ? ' so-locked' : '')} id="content" style={cv}>
         <div className="page-head">
           <button className="btn ghost sm so-back-mob igx-b igx-bn igx-mini" onClick={act.back} title="كل أوامر البيع" aria-label="كل أوامر البيع">← <span className="ig-lbl">كل أوامر البيع</span></button>

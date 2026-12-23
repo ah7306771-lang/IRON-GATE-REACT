@@ -66,6 +66,13 @@ src/ui                      button, input, select, card, table, badge, states
 src/demo                    QA only (VITE_DEMO=1), never used by the real build
 ```
 
+## App shell (copied from legacy)
+- `src/app/shell/`: top bar, sidebar, footer, apps page data (`navdata.json`, legacy nav metadata), theme,
+  and the ported legacy mobile passes (`igmxEngine.ts`, `mobileFix55.ts`, `mobileFix.ts`).
+- `src/styles/legacy-shell.css` and `legacy-login.css` are generated from the legacy CSS (tooling outside
+  the repo); edit the generator, not the files, when the legacy look changes.
+- Favorites and recent pages are stored in localStorage (`igr_` prefix), not in the database.
+
 ## The sale order screen
 - `features/sales/orders/edit/OrderEdit.tsx` holds the draft and the actions; `Mob.tsx` is the legacy
   mobile (g2) screen, `Desk.tsx` the legacy desktop page. Both use the legacy class names.

@@ -1,0 +1,5 @@
+/* القديم بيلوّن أزرار الخروج بـ [onclick*="logout"]؛ هنا بنستخدم data-logout بنفس القيم */
+aside .sidebar-foot button[data-logout] { border-color: rgba(255, 120, 110, 0.35); color: rgb(255, 157, 147) !important; }
+@media (min-width: 901px){
+html body:not(#_) .ap-bar button[data-logout] { color: rgb(255, 157, 147) !important; }
+}

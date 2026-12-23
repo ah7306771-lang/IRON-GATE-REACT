@@ -5,7 +5,7 @@
 @layer base {
   html, body { font-family: "Readex Pro", Cairo, CairoEmb, Tahoma, Arial, sans-serif; color: #1a1f2b; -webkit-tap-highlight-color: transparent; }
   body { overflow-x: hidden; }
-  input, select, button { font: inherit; }
+  /* بدون font:inherit للأزرار — القديم سايبها على افتراضي المتصفح */
   .num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: plaintext; }
 }
 @layer components {
@@ -14,3 +14,12 @@
 
 /* نفس قاعدة الخط في البرنامج القديم: Readex Pro في كل حتة */
 html, body, body *, input, select, textarea, button, option, th, td, h1, h2, h3, h4, h5, h6 { font-family: "Readex Pro", Cairo, CairoEmb, Tahoma, Arial, sans-serif !important; font-feature-settings: "kern", "liga"; -webkit-font-smoothing: antialiased; }
+
+/* شاشة "لسه في البرنامج القديم" */
+.igr-soon{max-width:520px;margin:48px auto;padding:28px 22px;text-align:center;background:#fff;border:1px solid #e3e8f1;border-top:3px solid #d4a017;border-radius:14px;box-shadow:0 2px 8px rgba(10,26,53,.06);color:#0a1a35}
+.igr-soon-ic{display:inline-grid;place-items:center;width:64px;height:64px;margin-bottom:10px}
+.igr-soon-ic svg{width:40px;height:40px;stroke:#0f2a52;fill:none;stroke-width:1.8}
+.igr-soon-ic .ap-art svg{width:56px;height:56px}
+.igr-soon h3{font-size:18px;font-weight:800;margin:0 0 8px}
+.igr-soon p{font-size:13.5px;color:#6b7891;margin:0 0 16px;line-height:1.7}
+.igr-soon a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:9px 18px;border-radius:10px;font-weight:700}

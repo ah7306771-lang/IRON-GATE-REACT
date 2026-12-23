@@ -18,5 +18,7 @@ export default {
       borderRadius: { card: '12px' },
     },
   },
+  // القديم ما فيهوش preflight؛ بنقفله عشان الأزرار والعناوين تاخد نفس شكل المتصفح زي القديم
+  corePlugins: { preflight: false },
   plugins: [],
 }

@@ -16,6 +16,7 @@ import { soApprStatus } from '../../../../lib/legacy/rules'
 import { EdProps } from './types'
 import Desk from './Desk'
 import Mob from './Mob'
+import { usePage } from '../../../../app/shell/page'
 
 /** نفس soValidate بس بيرجع الخانات الناقصة عشان تتعلّم بالأحمر */
 function badOf(d: SaleOrder): Set<string> {
@@ -32,6 +33,7 @@ function badOf(d: SaleOrder): Set<string> {
 
 export default function OrderEdit() {
   const { id } = useParams()
+  usePage('أمر بيع', 'إنشاء أمر بيع — طباعة ومشاركة PDF')
   const nav = useNavigate()
   const loc = useLocation()
   const desk = useDesktop()
